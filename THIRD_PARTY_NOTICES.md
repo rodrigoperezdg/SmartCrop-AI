@@ -120,3 +120,7 @@ Se sustituyó **solo la copia del proyecto**, conservando un respaldo fuera de �
 Este inventario es **provisional**. Antes de distribuir una versión definitiva se debe verificar el contenido real del instalador, completar los textos de licencia y avisos aplicables, comprobar la disponibilidad del código fuente correspondiente y revisar por separado el cumplimiento de la distribución MSIX.
 
 Los componentes de terceros conservan sus propias licencias y avisos de copyright. Este documento no constituye asesoramiento jurídico ni certificación de cumplimiento.
+
+## Revisión de avisos v2
+
+`LICENCIAS_V2_INVENTARIO.json` identifica las versiones y documentos recopilados para la v2 en `LEGAL_TERCEROS/paquetes_v2`. Se conservaron 179 documentos de 49 distribuciones candidatas identificadas mediante el análisis de módulos de PyInstaller y los metadatos del entorno, además de OpenCV y PyInstaller. Consultar `VALIDACION_V2.md` para el alcance, los hashes de los modelos y los puntos de licencias que permanecen abiertos.

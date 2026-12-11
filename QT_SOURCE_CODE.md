@@ -52,3 +52,7 @@ El paquete Store 1.0.1.0 superó la certificación técnica de Microsoft y está
 6. Actualizar este documento si cambian versiones, archivos o método de empaquetado, e incluirlo en la distribución final.
 
 **Estado:** inventario y archivos fuente localizados/verificados; cumplimiento de distribución aún pendiente de validar.
+
+## Revisión v2 del 11/12/2026
+
+Las fuentes verificadas se publican junto al proyecto en `QT_SOURCES/`. Los tres SHA-256 se recalcularon y coinciden con la tabla anterior. La disponibilidad de estas fuentes completa la recopilación local y su publicación, mientras que la evaluación de sustitución e instalación de bibliotecas modificadas en MSIX sigue abierta. Consultar `VALIDACION_V2.md`.

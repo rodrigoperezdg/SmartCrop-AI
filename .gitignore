@@ -68,3 +68,7 @@ SmartCropInstaller_VC_*.iss
 # Reconstrucciones independientes de SmartCrop AI
 build_rebuild_clean/
 dist_rebuild_clean/
+
+# Compilación local de la revisión v2
+build_v2_store/
+dist_v2_store/

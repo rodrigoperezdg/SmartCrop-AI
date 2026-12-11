@@ -1,5 +1,5 @@
 ﻿#define MyAppName "SmartCrop AI"
-#define MyAppVersion "1.0.0"
+#define MyAppVersion "2.0.0"
 #define MyAppPublisher "Rodrigo Pérez"
 #define MyAppExeName "SmartCrop.exe"
 
@@ -15,10 +15,13 @@ DefaultGroupName={#MyAppName}
 DisableProgramGroupPage=yes
 OutputDir=installer
 ; Prueba online: Visual C++ se descarga desde Microsoft.
-OutputBaseFilename=SmartCrop_Setup_1.0.0
+OutputBaseFilename=SmartCrop_Setup_{#MyAppVersion}
 Compression=lzma2
 SolidCompression=yes
-WizardStyle=modern
+WizardStyle=modern dynamic
+WizardSmallImageFile=Assets\Square150x150Logo.png
+WizardSmallImageFileDynamicDark=Assets\Square150x150Logo.png
+SetupIconFile=Assets\SmartCrop.ico
 UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\SmartCrop.exe
 ArchitecturesAllowed=x64compatible

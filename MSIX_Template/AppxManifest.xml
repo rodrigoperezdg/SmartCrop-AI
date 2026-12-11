@@ -9,7 +9,7 @@
   <Identity
     Name="eskimal.SmartCropAI"
     Publisher="CN=67244E36-ACAE-4A70-9471-D2D67FACCA7B"
-    Version="1.0.1.0"
+    Version="2.0.0.1"
     ProcessorArchitecture="x64" />
 
   <Properties>

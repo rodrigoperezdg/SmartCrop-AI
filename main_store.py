@@ -20,6 +20,7 @@ import sys
 import sys
 import os
 import subprocess
+from tempfile import TemporaryDirectory
 import winsound
 import time
 
@@ -32,8 +33,14 @@ except ImportError:
 from PIL import Image
 import cv2
 from ultralytics import YOLO
+from smartcrop_acerca import mostrar_acerca_de
 
 from PySide6.QtWidgets import (
+    QMenu,
+    QSizePolicy,
+    QToolButton,
+    QSplashScreen,
+    QProgressBar,
     QApplication,
     QWidget,
     QPushButton,
@@ -55,6 +62,11 @@ from PySide6.QtWidgets import (
 
 from PySide6.QtGui import (
     QPixmap,
+    QPalette,
+    QDesktopServices,
+    QColor,
+    QPainter,
+    QPen,
     QIcon,
     QImage
 )
@@ -62,7 +74,11 @@ from PySide6.QtGui import (
 from PySide6.QtCore import (
     Qt,
     QPoint,
-    QTimer
+    QTimer,
+    QThread,
+    Signal,
+    QSettings,
+    QUrl
 )
 
 
@@ -80,24 +96,21 @@ ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID(
 app = QApplication(sys.argv)
 
 ventana = QWidget()
-
-# Icono oficial de SmartCrop AI
-if getattr(sys, "frozen", False):
-    RUTA_ICONO = os.path.join(
-        os.path.dirname(sys.executable),
-        "_internal",
-        "SmartCrop_Master.png"
-    )
+configuracion = QSettings("SmartCrop AI", "SmartCrop AI")
+ruta_logo = (
+    os.path.join(sys._MEIPASS, "SmartCrop_Master.png")
+    if getattr(sys, "frozen", False)
+    else os.path.join(os.path.dirname(__file__), "Assets", "SmartCrop_Master.png")
+)
+logo = QPixmap(ruta_logo)
+if not logo.isNull():
+    app.setWindowIcon(QIcon(logo))
+    intro = QSplashScreen(logo.scaled(280, 280, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+    intro.showMessage("Iniciando SmartCrop AI…", Qt.AlignBottom | Qt.AlignHCenter, Qt.white)
+    intro.show()
+    app.processEvents()
 else:
-    RUTA_ICONO = os.path.join(
-        os.path.dirname(os.path.abspath(__file__)),
-        "SmartCrop_Master.png"
-    )
-
-if os.path.isfile(RUTA_ICONO):
-    icono_smartcrop = QIcon(RUTA_ICONO)
-    app.setWindowIcon(icono_smartcrop)
-    ventana.setWindowIcon(icono_smartcrop)
+    intro = None
 
 ventana.setWindowTitle(
     "SmartCrop AI"
@@ -249,6 +262,9 @@ detector_caras = cv2.CascadeClassifier(
 # ============================================================
 
 archivos_seleccionados = []
+fotos_para_exportar = set()
+exportacion_activa = False
+importacion_activa = False
 
 analisis_cache = {}
 
@@ -293,9 +309,19 @@ titulo.setStyleSheet("""
     }
 """)
 
-layout_principal.addWidget(
-    titulo
-)
+cabecera = QHBoxLayout()
+marca = QLabel()
+marca.setPixmap(logo.scaled(48, 48, Qt.KeepAspectRatio, Qt.SmoothTransformation))
+cabecera.addWidget(marca)
+cabecera.addWidget(titulo, 1)
+boton_tema = QPushButton("Modo noche")
+boton_tema.setCheckable(True)
+cabecera.addWidget(boton_tema)
+boton_actualizaciones = QPushButton("Actualizaciones")
+cabecera.addWidget(boton_actualizaciones)
+boton_acerca = QPushButton("Acerca de")
+cabecera.addWidget(boton_acerca)
+layout_principal.addLayout(cabecera)
 
 
 # ============================================================
@@ -447,7 +473,7 @@ layout_controles.addWidget(
 # ------------------------------------------------------------
 
 boton_exportar = QPushButton(
-    "EXPORTAR"
+    "Exportar todas"
 )
 
 boton_exportar.setMinimumHeight(
@@ -483,9 +509,10 @@ boton_exportar.setStyleSheet("""
     }
 """)
 
-layout_controles.addWidget(
-    boton_exportar
-)
+layout_controles.addWidget(boton_exportar)
+boton_exportar_seleccion = QPushButton("Exportar seleccionadas")
+boton_exportar_seleccion.setEnabled(False)
+layout_controles.addWidget(boton_exportar_seleccion)
 
 
 layout_principal.addLayout(
@@ -656,16 +683,23 @@ fila_miniaturas.addWidget(
 )
 
 
-layout_principal.addLayout(
-    fila_miniaturas
-)
+mostrar_caras = QCheckBox("Mostrar caras detectadas")
+fila_miniaturas.addWidget(mostrar_caras)
+layout_principal.addLayout(fila_miniaturas)
 
 
 # ============================================================
 # ÁREA DE FOTOS
 # ============================================================
 
-scroll = QScrollArea()
+class Galeria(QScrollArea):
+    def resizeEvent(self, evento):
+        super().resizeEvent(evento)
+        if self.widget() is not None:
+            QTimer.singleShot(0, acomodar_tarjetas)
+
+
+scroll = Galeria()
 
 scroll.setWidgetResizable(
     True
@@ -677,9 +711,8 @@ grid = QGridLayout(
     contenedor
 )
 
-grid.setSpacing(
-    20
-)
+grid.setSpacing(20)
+grid.setAlignment(Qt.AlignTop | Qt.AlignLeft)
 
 scroll.setWidget(
     contenedor
@@ -1702,6 +1735,25 @@ def obtener_crop_actual(
 # PREVIEW
 # ============================================================
 
+def dibujar_caras(pixmap, archivo, crop):
+    if not mostrar_caras.isChecked() or pixmap.isNull():
+        return
+    izquierda, arriba, derecha, abajo = crop
+    escala_x = pixmap.width() / (derecha - izquierda)
+    escala_y = pixmap.height() / (abajo - arriba)
+    pintor = QPainter(pixmap)
+    pintor.setPen(QPen(QColor("#38ee72"), 2, Qt.DotLine))
+    for cara in analisis_cache.get(archivo, {}).get("caras", []):
+        x1, y1, x2, y2 = cara["bbox"]
+        pintor.drawRect(
+            round((x1 - izquierda) * escala_x),
+            round((y1 - arriba) * escala_y),
+            round((x2 - x1) * escala_x),
+            round((y2 - y1) * escala_y),
+        )
+    pintor.end()
+
+
 def generar_preview(
     archivo,
     ancho_salida,
@@ -1737,7 +1789,7 @@ def generar_preview(
     )
 
 
-    return resultado
+    return resultado, crop
 
 
 # ============================================================
@@ -1892,31 +1944,8 @@ def mejorar_con_esrgan(
         )
 
 
-    resultado_imagen = (
-        Image.open(
-            salida
-        ).convert(
-            "RGB"
-        )
-    )
-
-
-    try:
-
-        os.remove(
-            entrada
-        )
-
-        os.remove(
-            salida
-        )
-
-    except:
-
-        pass
-
-
-    return resultado_imagen
+    with Image.open(salida) as resultado_imagen:
+        return resultado_imagen.convert("RGB")
 
 
 # ============================================================
@@ -1958,13 +1987,8 @@ def procesar_exportacion(
 
     if escala_esrgan > 0:
 
-        resultado = (
-            mejorar_con_esrgan(
-                resultado,
-                escala_esrgan,
-                carpeta_destino
-            )
-        )
+        with TemporaryDirectory(prefix="smartcrop-esrgan-") as carpeta_temporal:
+            resultado = mejorar_con_esrgan(resultado, escala_esrgan, carpeta_temporal)
 
 
     # --------------------------------------------------------
@@ -2474,6 +2498,7 @@ class EditorGrande(QDialog):
         )
 
 
+        dibujar_caras(pixmap, self.archivo, crop)
         self.preview.setPixmap(
             pixmap
         )
@@ -2757,9 +2782,23 @@ class FotoEditor(
         self
     ):
 
-        layout = QVBoxLayout(
-            self
-        )
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(8, 8, 8, 8)
+        layout.setSpacing(6)
+        self.setFixedWidth(tamano_miniatura + 16)
+
+        fila_acciones = QHBoxLayout()
+        seleccionar = QCheckBox("Seleccionar para exportar")
+        seleccionar.setChecked(self.archivo in fotos_para_exportar)
+        seleccionar.toggled.connect(self.seleccionar_para_exportar)
+        fila_acciones.addWidget(seleccionar, 1)
+        quitar = QToolButton()
+        quitar.setText("×")
+        quitar.setToolTip("Quitar foto del lote")
+        quitar.setAccessibleName("Quitar foto del lote")
+        quitar.clicked.connect(lambda: quitar_foto(self.archivo))
+        fila_acciones.addWidget(quitar)
+        layout.addLayout(fila_acciones)
 
 
         # ----------------------------------------------------
@@ -2796,9 +2835,11 @@ class FotoEditor(
             Qt.AlignCenter
         )
 
-        nombre.setWordWrap(
-            True
-        )
+        nombre.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
+        nombre.setToolTip(nombre.text())
+        nombre.setText(nombre.fontMetrics().elidedText(
+            nombre.text(), Qt.ElideMiddle, tamano_miniatura - 56
+        ))
 
 
         fila_info.addWidget(
@@ -2861,6 +2902,7 @@ class FotoEditor(
 
 
         self.campo_prefijo = QLineEdit()
+        self.campo_prefijo.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
 
         self.campo_prefijo.setPlaceholderText(
             "Prefijo"
@@ -2885,6 +2927,7 @@ class FotoEditor(
 
 
         self.campo_sufijo = QLineEdit()
+        self.campo_sufijo.setSizePolicy(QSizePolicy.Ignored, QSizePolicy.Preferred)
 
         self.campo_sufijo.setPlaceholderText(
             "Sufijo"
@@ -2986,6 +3029,20 @@ class FotoEditor(
     # PREFIJO
     # ========================================================
 
+    def seleccionar_para_exportar(self, seleccionada):
+        if seleccionada:
+            fotos_para_exportar.add(self.archivo)
+        else:
+            fotos_para_exportar.discard(self.archivo)
+        actualizar_seleccion_exportacion()
+
+    def contextMenuEvent(self, event):
+        menu = QMenu(self)
+        exportar_foto = menu.addAction("Exportar esta foto…")
+        if menu.exec(event.globalPos()) == exportar_foto:
+            exportar([self.archivo])
+        event.accept()
+
     def cambio_prefijo(
         self,
         texto
@@ -3075,7 +3132,7 @@ class FotoEditor(
 
         try:
 
-            resultado = generar_preview(
+            resultado, crop = generar_preview(
                 self.archivo,
                 self.ancho,
                 self.alto
@@ -3105,6 +3162,7 @@ class FotoEditor(
             )
 
 
+            dibujar_caras(pixmap, self.archivo, crop)
             self.preview.setFixedSize(
                 ancho_preview,
                 alto_preview
@@ -3304,200 +3362,114 @@ def alternar_ia_todas():
 # MOSTRAR FOTOS
 # ============================================================
 
-def mostrar_fotos():
-
-    while grid.count():
-
-        item = grid.takeAt(
-            0
-        )
-
-        widget = item.widget()
-
-        if widget:
-
-            widget.deleteLater()
+def tarjetas_del_lote():
+    return [grid.itemAt(i).widget() for i in range(grid.count())]
 
 
-    ancho, alto = (
-        formato.currentData()
-    )
+def acomodar_tarjetas():
+    tarjetas = tarjetas_del_lote()
+    margenes = grid.contentsMargins()
+    disponible = scroll.viewport().width() - margenes.left() - margenes.right()
+    ancho_celda = tamano_miniatura + 16 + grid.horizontalSpacing()
+    columnas = max(1, (disponible + grid.horizontalSpacing()) // ancho_celda)
+    for tarjeta in tarjetas:
+        grid.removeWidget(tarjeta)
+    for indice, tarjeta in enumerate(tarjetas):
+        fila, columna = divmod(indice, columnas)
+        grid.addWidget(tarjeta, fila, columna, Qt.AlignTop | Qt.AlignLeft)
 
 
-    cantidad = len(
-        archivos_seleccionados
-    )
+def mostrar_fotos(reconstruir=True):
+    global importacion_activa
+    if reconstruir:
+        while grid.count():
+            tarjeta = grid.takeAt(0).widget()
+            tarjeta.hide()
+            tarjeta.deleteLater()
 
-
-    if cantidad == 0:
-
+    existentes = {tarjeta.archivo for tarjeta in tarjetas_del_lote()}
+    nuevas = [archivo for archivo in archivos_seleccionados if archivo not in existentes]
+    if not nuevas:
+        actualizar_estado_lote()
         return
 
-
-    # --------------------------------------------------------
-    # PROGRESO DE IMPORTACIÓN
-    # --------------------------------------------------------
-
-    progreso = QProgressDialog(
-        "Preparando imágenes...",
-        "",
-        0,
-        cantidad,
-        ventana
-    )
-
-
-    progreso.setWindowTitle(
-        "SmartCrop AI — Importando"
-    )
-
-
-    progreso.setWindowModality(
-        Qt.WindowModal
-    )
-
-
-    progreso.setMinimumDuration(
-        0
-    )
-
-
-    progreso.setAutoClose(
-        False
-    )
-
-
-    progreso.setAutoReset(
-        False
-    )
-
-
+    ancho, alto = formato.currentData()
+    progreso = QProgressDialog("Preparando imágenes…", "", 0, len(nuevas), ventana)
+    progreso.setCancelButton(None)
+    progreso.setWindowTitle("SmartCrop AI — Importando")
+    progreso.setWindowModality(Qt.WindowModal)
+    progreso.setMinimumDuration(0)
+    importacion_activa = True
     progreso.show()
-
-
-    QApplication.processEvents()
-
-
-    # --------------------------------------------------------
-    # PREPARAR FOTOS
-    # --------------------------------------------------------
-
-    for numero, archivo in enumerate(
-        archivos_seleccionados
-    ):
-
-        nombre = os.path.basename(
-            archivo
-        )
-
-
-        progreso.setLabelText(
-            "Analizando "
-            +
-            str(numero + 1)
-            +
-            " de "
-            +
-            str(cantidad)
-            +
-            ":\n"
-            +
-            nombre
-        )
-
-
-        progreso.setValue(
-            numero
-        )
-
-
-        QApplication.processEvents()
-
-
-        try:
-
-            analizar_foto(
-                archivo
-            )
-
-
-            tarjeta = FotoEditor(
-                archivo,
-                ancho,
-                alto
-            )
-
-
-            columnas = max(
-                1,
-                int(
-                    max(
-                        1,
-                        scroll.viewport().width()
-                    )
-                    /
-                    (
-                        tamano_miniatura
-                        +
-                        40
-                    )
-                )
-            )
-
-
-            fila = (
-                numero //
-                columnas
-            )
-
-            columna = (
-                numero %
-                columnas
-            )
-
-
-            grid.addWidget(
-                tarjeta,
-                fila,
-                columna
-            )
-
-
+    try:
+        for numero, archivo in enumerate(nuevas):
+            progreso.setLabelText(f"Analizando {numero + 1} de {len(nuevas)}:\n{os.path.basename(archivo)}")
             QApplication.processEvents()
+            try:
+                analizar_foto(archivo)
+                tarjeta = FotoEditor(archivo, ancho, alto)
+            except Exception as error:
+                print(f"Error preparando {archivo}: {error}")
+                descartar_foto(archivo)
+            else:
+                grid.addWidget(tarjeta, grid.count(), 0)
+            progreso.setValue(numero + 1)
+    finally:
+        progreso.close()
+        progreso.deleteLater()
+        importacion_activa = False
+        acomodar_tarjetas()
+        actualizar_estado_lote()
 
 
-        except Exception as error:
-
-            print(
-                "ERROR preparando:"
-            )
-
-            print(
-                archivo
-            )
-
-            print(
-                error
-            )
-
-
-    progreso.setValue(
-        cantidad
+def actualizar_seleccion_exportacion():
+    cantidad = len(fotos_para_exportar)
+    boton_exportar_seleccion.setEnabled(cantidad > 0)
+    boton_exportar_seleccion.setText(
+        f"Exportar seleccionadas ({cantidad})" if cantidad else "Exportar seleccionadas"
     )
 
 
-    progreso.setLabelText(
-        "Importación finalizada."
-    )
-
-
-    QApplication.processEvents()
-
-
-    progreso.close()
-
-
+def actualizar_estado_lote():
+    cantidad = len(archivos_seleccionados)
+    titulo.setText(f"SmartCrop AI — {cantidad} fotos" if cantidad else "SmartCrop AI — Seleccioná fotos para comenzar")
+    actualizar_seleccion_exportacion()
     actualizar_texto_boton_ia_todas()
+
+
+def descartar_foto(archivo):
+    archivos_seleccionados.remove(archivo)
+    fotos_para_exportar.discard(archivo)
+    for datos in (analisis_cache, ajustes_manuales, fotos_mejorar_ia, prefijos_salida, sufijos_salida):
+        datos.pop(archivo, None)
+
+
+def quitar_foto(archivo):
+    if carpeta_monitoreada and clave_archivo(os.path.dirname(archivo)) == clave_archivo(carpeta_monitoreada):
+        archivos_vistos_carpeta.add(clave_archivo(archivo))
+    descartar_foto(archivo)
+    for tarjeta in tarjetas_del_lote():
+        if tarjeta.archivo == archivo:
+            grid.removeWidget(tarjeta)
+            tarjeta.hide()
+            tarjeta.deleteLater()
+            break
+    acomodar_tarjetas()
+    actualizar_estado_lote()
+
+
+def clave_archivo(ruta):
+    return os.path.normcase(os.path.abspath(ruta))
+
+
+def agregar_fotos(rutas):
+    conocidas = {clave_archivo(ruta) for ruta in archivos_seleccionados}
+    for ruta in rutas:
+        clave = clave_archivo(ruta)
+        if clave not in conocidas:
+            conocidas.add(clave)
+            archivos_seleccionados.append(os.path.abspath(ruta))
+    mostrar_fotos(reconstruir=False)
 
 
 # ============================================================
@@ -3505,8 +3477,8 @@ def mostrar_fotos():
 # ============================================================
 
 def limpiar_todo():
-    global archivos_seleccionados
-    archivos_seleccionados = []
+    archivos_seleccionados.clear()
+    fotos_para_exportar.clear()
     analisis_cache.clear()
     ajustes_manuales.clear()
     fotos_mejorar_ia.clear()
@@ -3518,9 +3490,9 @@ def limpiar_todo():
         item = grid.takeAt(0)
         widget = item.widget()
         if widget:
+            widget.hide()
             widget.deleteLater()
-    titulo.setText("SmartCrop AI — Seleccioná fotos para comenzar")
-    actualizar_texto_boton_ia_todas()
+    actualizar_estado_lote()
 
 
 # ============================================================
@@ -3529,7 +3501,6 @@ def limpiar_todo():
 
 def seleccionar_fotos():
 
-    global archivos_seleccionados
 
 
     archivos, _ = (
@@ -3556,35 +3527,7 @@ def seleccionar_fotos():
             return
 
 
-    archivos_seleccionados = (
-        archivos
-    )
-
-
-    ajustes_manuales.clear()
-
-    fotos_mejorar_ia.clear()
-
-    prefijos_salida.clear()
-
-    sufijos_salida.clear()
-
-
-    actualizar_texto_boton_ia_todas()
-
-
-    titulo.setText(
-        "SmartCrop AI — "
-        +
-        str(
-            len(archivos)
-        )
-        +
-        " fotos"
-    )
-
-
-    mostrar_fotos()
+    agregar_fotos(archivos)
 
 
 # ============================================================
@@ -3602,7 +3545,7 @@ def elegir_carpeta_vigilada():
     if not carpeta:
         return
     carpeta_monitoreada = os.path.abspath(carpeta)
-    archivos_vistos_carpeta = set(archivos_seleccionados)
+    archivos_vistos_carpeta = {clave_archivo(ruta) for ruta in archivos_seleccionados}
     archivos_pendientes_estabilidad.clear()
     boton_carpeta.setText("Carpeta: " + os.path.basename(carpeta_monitoreada))
     boton_detener_carpeta.setEnabled(True)
@@ -3619,7 +3562,8 @@ def detener_vigilancia_carpeta():
 
 
 def escanear_carpeta_vigilada():
-    global archivos_seleccionados
+    if exportacion_activa or importacion_activa:
+        return
     if not carpeta_monitoreada or not os.path.isdir(carpeta_monitoreada):
         return
     try:
@@ -3634,9 +3578,10 @@ def escanear_carpeta_vigilada():
 
     ahora = time.time()
     nuevos_listos = []
+    claves_cargadas = {clave_archivo(ruta) for ruta in archivos_seleccionados}
     for ruta in rutas:
-        ruta = os.path.abspath(ruta)
-        if ruta in archivos_vistos_carpeta or ruta in archivos_seleccionados:
+        clave = clave_archivo(ruta)
+        if clave in archivos_vistos_carpeta or clave in claves_cargadas:
             continue
         try:
             tamano = os.path.getsize(ruta)
@@ -3644,7 +3589,7 @@ def escanear_carpeta_vigilada():
             if anterior and anterior[0] == tamano and ahora - anterior[1] >= 1.5:
                 # Tamaño estable: probablemente terminó de copiarse/guardarse.
                 nuevos_listos.append(ruta)
-                archivos_vistos_carpeta.add(ruta)
+                archivos_vistos_carpeta.add(clave)
                 archivos_pendientes_estabilidad.pop(ruta, None)
             else:
                 archivos_pendientes_estabilidad[ruta] = (tamano, ahora)
@@ -3652,9 +3597,7 @@ def escanear_carpeta_vigilada():
             continue
 
     if nuevos_listos:
-        archivos_seleccionados.extend(nuevos_listos)
-        titulo.setText(f"SmartCrop AI — {len(archivos_seleccionados)} fotos (carpeta sincronizada)")
-        mostrar_fotos()
+        agregar_fotos(nuevos_listos)
 
 
 # Escaneo periódico para detectar archivos nuevos sin bloquear el programa.
@@ -3794,323 +3737,170 @@ def aplicar_nombres_a_todas():
 # EXPORTAR
 # ============================================================
 
-def exportar():
-
-    if not archivos_seleccionados:
-
-        QMessageBox.warning(
-            ventana,
-            "SmartCrop",
-            "Primero seleccioná algunas fotos."
-        )
-
-        return
-
-
-    ancho, alto = (
-        formato.currentData()
-    )
-
-
-    escala_esrgan = (
-        mejora_ia.currentData()
-    )
-
-
-    extension_salida = (
-        formato_salida.currentData()
-    )
-
-
-    # --------------------------------------------------------
-    # Fotos con IA
-    # --------------------------------------------------------
-
-    fotos_con_ia = [
-        archivo
-        for archivo in archivos_seleccionados
-        if fotos_mejorar_ia.get(
-            archivo,
-            False
-        )
-    ]
-
-
-    # --------------------------------------------------------
-    # Comprobar Real-ESRGAN
-    # --------------------------------------------------------
-
-    if (
-        escala_esrgan > 0
-        and
-        len(fotos_con_ia) > 0
-    ):
-
-        if not es_real_esrgan_disponible():
-
-            QMessageBox.warning(
-                ventana,
-                "Real-ESRGAN no encontrado",
-                "Hay fotos marcadas para "
-                "mejora con IA, pero SmartCrop "
-                "no encontró Real-ESRGAN.\n\n"
-                "Ruta buscada:\n"
-                +
-                RUTA_ESRGAN
-                +
-                "\n\n"
-                "Modelos buscados en:\n"
-                +
-                CARPETA_MODELOS
-            )
-
-            return
-
-
-    # --------------------------------------------------------
-    # Carpeta
-    # --------------------------------------------------------
-
-    carpeta = (
-        QFileDialog.getExistingDirectory(
-            ventana,
-            "Elegir carpeta de destino"
-        )
-    )
-
-
-    if not carpeta:
-
-        return
-
-
-    # --------------------------------------------------------
-    # PROGRESO
-    # --------------------------------------------------------
-
-    progreso = QProgressDialog(
-        "Preparando exportación...",
-        "Cancelar",
-        0,
-        len(
-            archivos_seleccionados
-        ),
-        ventana
-    )
-
-
-    progreso.setWindowTitle(
-        "SmartCrop AI — Exportando"
-    )
-
-
-    progreso.setWindowModality(
-        Qt.WindowModal
-    )
-
-
-    progreso.show()
-
-
-    cantidad = 0
-
-    cancelado = False
-
-
-    # --------------------------------------------------------
-    # EXPORTAR
-    # --------------------------------------------------------
-
-    for numero, archivo in enumerate(
-        archivos_seleccionados
-    ):
-
-        if progreso.wasCanceled():
-
-            cancelado = True
-
-            break
-
-
-        nombre = os.path.basename(
-            archivo
-        )
-
-
-        usar_ia = (
-            escala_esrgan > 0
-            and
-            fotos_mejorar_ia.get(
-                archivo,
-                False
-            )
-        )
-
-
-        if usar_ia:
-
-            texto = (
-                "✨ Mejorando con IA: "
-                +
-                nombre
-            )
-
-        else:
-
-            texto = (
-                "Exportando: "
-                +
-                nombre
-            )
-
-
-        progreso.setLabelText(
-            texto
-        )
-
-
-        QApplication.processEvents()
-
-
-        try:
-
-            procesar_exportacion(
-                archivo,
-                ancho,
-                alto,
-                escala_esrgan
-                if usar_ia
-                else 0,
-                carpeta,
-                extension_salida
-            )
-
-
-            cantidad += 1
-
-
-        except Exception as error:
-
-            print()
-            print(
-                "ERROR:"
-            )
-
-            print(
-                archivo
-            )
-
-            print(
-                error
-            )
-
-
-            QMessageBox.warning(
-                ventana,
-                "Error",
-                "No se pudo procesar:\n\n"
-                +
-                nombre
-                +
-                "\n\n"
-                +
-                str(error)
-            )
-
-
-        progreso.setValue(
-            numero + 1
-        )
-
-
-        QApplication.processEvents()
-
-
-    progreso.close()
-
-
-    # --------------------------------------------------------
-    # SONIDO DE WINDOWS
-    # --------------------------------------------------------
-
-    if (
-        cantidad > 0
-        and
-        not cancelado
-    ):
-
-        try:
-
-            winsound.MessageBeep(
-                winsound.MB_ICONASTERISK
-            )
-
-        except:
-
-            pass
-
-
-    # --------------------------------------------------------
-    # RESUMEN
-    # --------------------------------------------------------
-
-    if cantidad > 0:
-
-        cantidad_ia = sum(
-            1
-            for archivo
-            in archivos_seleccionados
-            if (
-                fotos_mejorar_ia.get(
-                    archivo,
-                    False
+class ProgresoExportacion(QDialog):
+    def __init__(self, tarea, cantidad):
+        super().__init__(ventana)
+        self.tarea = tarea
+        self.cancelacion_pedida = False
+        self.setWindowTitle("SmartCrop AI — Exportando")
+        self.setWindowModality(Qt.WindowModal)
+        self.setMinimumWidth(380)
+        layout = QVBoxLayout(self)
+        self.etiqueta = QLabel("Preparando exportación…")
+        self.etiqueta.setWordWrap(True)
+        layout.addWidget(self.etiqueta)
+        self.barra = QProgressBar()
+        self.barra.setRange(0, cantidad)
+        self.barra.setValue(0)
+        layout.addWidget(self.barra)
+        self.cancelar = QPushButton("Cancelar")
+        self.cancelar.clicked.connect(self.reject)
+        layout.addWidget(self.cancelar)
+
+    def reject(self):
+        self.cancelacion_pedida = True
+        self.tarea.requestInterruption()
+        self.cancelar.setEnabled(False)
+        self.etiqueta.setText("Cancelando después de la imagen en curso…")
+
+    def actualizar(self, indice, texto):
+        self.barra.setValue(indice)
+        if not self.cancelacion_pedida:
+            self.etiqueta.setText(texto)
+
+
+class Exportacion(QThread):
+    progreso = Signal(int, str)
+
+    def __init__(self, trabajos, ancho, alto, carpeta, extension):
+        super().__init__(ventana)
+        self.trabajos = trabajos
+        self.ancho = ancho
+        self.alto = alto
+        self.carpeta = carpeta
+        self.extension = extension
+        self.cantidad = 0
+        self.cantidad_ia = 0
+        self.errores = []
+
+    def run(self):
+        for indice, (archivo, escala) in enumerate(self.trabajos):
+            if self.isInterruptionRequested():
+                break
+            accion = "Mejorando con IA" if escala else "Exportando"
+            self.progreso.emit(indice, f"{accion}: {os.path.basename(archivo)}")
+            try:
+                procesar_exportacion(
+                    archivo, self.ancho, self.alto, escala, self.carpeta, self.extension
                 )
-                and
-                escala_esrgan > 0
-            )
+            except Exception as error:
+                self.errores.append(f"{os.path.basename(archivo)}: {error}")
+            else:
+                self.cantidad += 1
+                self.cantidad_ia += bool(escala)
+
+
+def exportar(archivos=None):
+    global exportacion_activa
+    if exportacion_activa or importacion_activa:
+        return
+    if archivos is None:
+        archivos = archivos_seleccionados
+    if not archivos:
+        QMessageBox.warning(ventana, "SmartCrop", "Primero seleccioná algunas fotos.")
+        return
+
+    ancho, alto = formato.currentData()
+    escala = mejora_ia.currentData()
+    extension = formato_salida.currentData()
+    trabajos = [(archivo, escala if fotos_mejorar_ia.get(archivo) else 0) for archivo in archivos]
+    if any(escala_foto for _, escala_foto in trabajos) and not es_real_esrgan_disponible():
+        QMessageBox.warning(
+            ventana, "Real-ESRGAN no encontrado",
+            f"No se encontró Real-ESRGAN o sus modelos.\n\n{RUTA_ESRGAN}\n{CARPETA_MODELOS}"
         )
+        return
+
+    carpeta = QFileDialog.getExistingDirectory(ventana, "Elegir carpeta de destino")
+    if not carpeta:
+        return
+
+    exportacion_activa = True
+    tarea = Exportacion(trabajos, ancho, alto, carpeta, extension)
+    progreso = ProgresoExportacion(tarea, len(trabajos))
+
+    def finalizar():
+        global exportacion_activa
+        cancelada = progreso.cancelacion_pedida and tarea.cantidad + len(tarea.errores) < len(trabajos)
+        progreso.accept()
+        progreso.deleteLater()
+        exportacion_activa = False
+        resumen = f"Se exportaron {tarea.cantidad} de {len(trabajos)} imágenes ({extension.upper()})."
+        if tarea.cantidad_ia:
+            resumen += f"\nMejoradas con IA: {tarea.cantidad_ia}."
+        if cancelada:
+            resumen += "\nLa exportación se canceló."
+        if tarea.errores:
+            QMessageBox.warning(ventana, "SmartCrop", resumen + "\n\n" + "\n".join(tarea.errores))
+        else:
+            if tarea.cantidad and not cancelada:
+                winsound.MessageBeep(winsound.MB_ICONASTERISK)
+            QMessageBox.information(ventana, "SmartCrop", resumen)
+        tarea.deleteLater()
+
+    # Qt entrega estas señales en el hilo de la interfaz.
+    tarea.progreso.connect(progreso.actualizar)
+    tarea.finished.connect(finalizar, Qt.QueuedConnection)
+    app.aboutToQuit.connect(tarea.wait)
+    progreso.show()
+    tarea.start()
 
 
-        mensaje = (
-            "Se procesaron "
-            +
-            str(cantidad)
-            +
-            " imágenes."
-        )
+def exportar_seleccionadas():
+    exportar([archivo for archivo in archivos_seleccionados if archivo in fotos_para_exportar])
 
 
-        if cantidad_ia > 0:
-
-            mensaje += (
-                "\n\n"
-                "Mejoradas con IA: "
-                +
-                str(cantidad_ia)
-            )
-
-
-        mensaje += (
-            "\n\n"
-            "Formato: "
-            +
-            extension_salida.upper()
-        )
-
-
-        if cancelado:
-
-            mensaje += (
-                "\n\n"
-                "La exportación fue cancelada."
-            )
+def aplicar_tema(oscuro):
+    app.setPalette(paleta_clara)
+    if oscuro:
+        paleta = QPalette(paleta_clara)
+        colores = {
+            QPalette.Window: "#20252d", QPalette.WindowText: "#f0f3f8",
+            QPalette.Base: "#171b22", QPalette.AlternateBase: "#262d36",
+            QPalette.Text: "#f0f3f8", QPalette.Button: "#303844",
+            QPalette.ButtonText: "#f0f3f8", QPalette.Highlight: "#2775bc",
+            QPalette.HighlightedText: "#ffffff", QPalette.PlaceholderText: "#b2bac7",
+            QPalette.ToolTipBase: "#303844", QPalette.ToolTipText: "#f0f3f8",
+        }
+        for rol, color in colores.items():
+            paleta.setColor(rol, QColor(color))
+        for rol in (QPalette.Text, QPalette.ButtonText, QPalette.WindowText):
+            paleta.setColor(QPalette.Disabled, rol, QColor("#87909d"))
+        app.setPalette(paleta)
+    boton_tema.setText("Modo día" if oscuro else "Modo noche")
+    configuracion.setValue("tema_oscuro", oscuro)
 
 
-        QMessageBox.information(
-            ventana,
-            "SmartCrop",
-            mensaje
-        )
+def actualizar_marcas_caras():
+    for tarjeta in tarjetas_del_lote():
+        tarjeta.actualizar_preview()
+
+
+def abrir_actualizaciones():
+    if not QDesktopServices.openUrl(QUrl("ms-windows-store://downloadsandupdates")):
+        QMessageBox.warning(ventana, "Actualizaciones", "No se pudo abrir Microsoft Store.")
+
+
+def acerca_de():
+    carpeta_logo = os.path.dirname(ruta_logo)
+    carpeta_licencias = (
+        os.path.join(CARPETA_RECURSOS, "licenses")
+        if getattr(sys, "frozen", False)
+        else CARPETA_RECURSOS
+    )
+    mostrar_acerca_de(
+        ventana, logo, os.path.join(carpeta_logo, "SmartCrop_Secreto.png"), carpeta_licencias
+    )
 
 
 # ============================================================
@@ -4134,7 +3924,7 @@ boton_ia_todas.clicked.connect(
 )
 
 boton_exportar.clicked.connect(
-    exportar
+    lambda: exportar()
 )
 
 boton_aplicar_nombres.clicked.connect(
@@ -4168,7 +3958,19 @@ boton_mas.clicked.connect(
 # INICIAR
 # ============================================================
 
+app.setStyle("Fusion")
+paleta_clara = app.style().standardPalette()
+boton_tema.toggled.connect(aplicar_tema)
+boton_tema.setChecked(configuracion.value("tema_oscuro", False, type=bool))
+boton_acerca.clicked.connect(acerca_de)
+boton_actualizaciones.clicked.connect(abrir_actualizaciones)
+mostrar_caras.toggled.connect(actualizar_marcas_caras)
+boton_exportar_seleccion.clicked.connect(exportar_seleccionadas)
+actualizar_estado_lote()
+
 ventana.show()
+if intro is not None:
+    intro.finish(ventana)
 
 sys.exit(
     app.exec()

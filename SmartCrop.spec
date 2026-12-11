@@ -1,7 +1,8 @@
 # -*- mode: python ; coding: utf-8 -*-
 from PyInstaller.utils.hooks import collect_all, collect_data_files
 
-datas = [('yolo11n.pt', '.'), ('models/realesrgan-x4plus.bin', 'models'), ('models/realesrgan-x4plus.param', 'models')]
+datas = [('Assets/SmartCrop_Master.png', '.'), ('yolo11n.pt', '.'), ('models/realesrgan-x4plus.bin', 'models'), ('models/realesrgan-x4plus.param', 'models')]
+datas += [('Assets/SmartCrop_Secreto.png', '.')]
 datas += collect_data_files('cv2', includes=['data/*'])
 # Documentacion legal incluida en la distribucion.
 datas += [
@@ -11,6 +12,10 @@ datas += [
     ('LICENSE-LGPL-3.0.txt', 'licenses'),
     ('LICENSE-GPL-3.0.txt', 'licenses'),
     ('QT_LGPL_COMPLIANCE.md', 'licenses'),
+    ('QT_SOURCE_CODE.md', 'licenses'),
+    ('QT_REBUILD_AND_REPLACEMENT.md', 'licenses'),
+    ('LICENCIAS_V2_INVENTARIO.json', 'licenses'),
+    ('VALIDACION_V2.md', 'licenses'),
     ('LEGAL_TERCEROS', 'licenses/LEGAL_TERCEROS'),
 ]
 
