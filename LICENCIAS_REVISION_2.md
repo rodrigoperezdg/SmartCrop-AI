@@ -110,3 +110,11 @@ No se modificó ese algoritmo durante esta revisión ni se declaró aprobada la
 conservación de cuatro salidas. Corregirla y verificarla antes de cerrar la
 validación funcional de la actualización. `PRUEBAS_LICENCIAS_REVISION_2.json`
 registra el alcance y los resultados concretos.
+
+## Repetición instalada de 2.0.2
+
+El lanzador elevado no llegó a iniciar el script de la nueva prueba. Se canceló
+ese lanzador sin ejecutar la actualización. Se comprobó después que la app
+seguía en 1.0.1.0 con firma Store y sin certificados temporales de prueba en el
+almacén personal del usuario. No se atribuye a 2.0.2 una prueba instalada
+aprobada a partir de los resultados históricos de 2.0.1.

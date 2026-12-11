@@ -28,5 +28,13 @@
     "Real-ESRGAN NCNN weights clarification"
   ],
   "store_draft": "No reemplazado; conserva 2.0.1.0.",
-  "comparison_method": "MSIX URI-escaped entry names decoded with urllib.parse.unquote before byte comparison"
+  "comparison_method": "MSIX URI-escaped entry names decoded with urllib.parse.unquote before byte comparison",
+  "installed_upgrade_2_0_2": {
+    "status": "not_started",
+    "reason": "Elevated launcher did not start the script; launcher canceled without running the test.",
+    "official_app_after_attempt": "1.0.1.0",
+    "signature_after_attempt": "Store",
+    "temporary_user_certificates_after_attempt": 0,
+    "extrapolated_from_previous_tests": false
+  }
 }
