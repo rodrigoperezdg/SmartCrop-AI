@@ -124,3 +124,8 @@ Los componentes de terceros conservan sus propias licencias y avisos de copyrigh
 ## Revisión de avisos v2
 
 `LICENCIAS_V2_INVENTARIO.json` identifica las versiones y documentos recopilados para la v2 en `LEGAL_TERCEROS/paquetes_v2`. Se conservaron 179 documentos de 49 distribuciones candidatas identificadas mediante el análisis de módulos de PyInstaller y los metadatos del entorno, además de OpenCV y PyInstaller. Consultar `VALIDACION_V2.md` para el alcance, los hashes de los modelos y los puntos de licencias que permanecen abiertos.
+
+
+## Resultado de la revisión 2.0.1
+
+Se agregó la licencia de CPython y la recopilación alcanza 180 documentos de 49 distribuciones de Python más su runtime. Las copias VCOMP140.DLL de la distribución se preparan con 14.44.35211.0 desde VC/Redist, con el procedimiento y fundamento registrados en VALIDACION_V2.md. También se comprobó una instalación MSIX con Qt modificado y se publicó su procedimiento en QT_MSIX_REPLACEMENT.md. Los apartados anteriores conservan la historia de la revisión previa. El alcance específico de la licencia de los pesos NCNN continúa pendiente de aclaración.

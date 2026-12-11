@@ -1,0 +1,11 @@
+--- a/src/corelib/global/qversiontagging.cpp
++++ b/src/corelib/global/qversiontagging.cpp
+@@ -100,3 +100,8 @@
+ static_assert(std::is_trivially_destructible_v<QtPrivate::QVersionTag>);
+ 
+ QT_END_NAMESPACE
++
++// SmartCrop AI - LGPL replacement test.
++// This marker does not change Qt's public interfaces or version symbols.
++extern "C" __declspec(dllexport) const char smartcrop_qt_lgpl_test_marker[] =
++    "SMARTCROP_QT_LGPL_TEST_2026";

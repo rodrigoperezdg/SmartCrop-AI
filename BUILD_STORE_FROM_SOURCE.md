@@ -155,3 +155,17 @@ También queda pendiente la revisión de **AGPL-3.0 y Ultralytics**, así como d
 - Los ejecutables reconstruido y certificado presentan hashes diferentes.
 
 **Limitación:** estos datos identifican el código fuente disponible y las diferencias conocidas entre compilaciones. No demuestran que el MSIX certificado se haya generado exactamente desde el commit `382eec6`, ni acreditan reproducibilidad binaria o cumplimiento de licencias.
+
+## Reconstrucción de la revisión 2.0.1
+
+El entorno exacto usado para esta revisión está registrado en `requirements_v2_lock.txt`. Con Python 3.14.7 x64 y los recursos indicados anteriormente se puede ejecutar lo siguiente desde la raíz del repositorio.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements_v2_lock.txt
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --distpath dist_v2_store --workpath build_v2_store SmartCrop_Store.spec
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\preparar_vcomp140.ps1 -DestinationDirectory .\dist_v2_store\SmartCrop\_internal
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build_store_msix.ps1 -AppDir .\dist_v2_store\SmartCrop -TemplateDir .\MSIX_Template -AssetsDir .\Assets -OutputDir C:\SmartCrop_Test\MSIX_v2_Reconstruido -OutputName SmartCropAI_2.0.1.0_Store.msix
+```
+
+Preparar antes `realesrgan-ncnn-vulkan.exe` mediante `preparar_realesrgan.ps1`. El empaquetado produce un MSIX sin firma. `VALIDACION_V2.md` registra los resultados de pruebas, el inventario y los pendientes concretos. Esta receta usa el entorno registrado y el flujo de compilación existente. No se verificó de nuevo una instalación de dependencias desde cero después de esta revisión.

@@ -14,6 +14,7 @@ datas += [
     ('QT_LGPL_COMPLIANCE.md', 'licenses'),
     ('QT_SOURCE_CODE.md', 'licenses'),
     ('QT_REBUILD_AND_REPLACEMENT.md', 'licenses'),
+    ('QT_MSIX_REPLACEMENT.md', 'licenses'),
     ('LICENCIAS_V2_INVENTARIO.json', 'licenses'),
     ('VALIDACION_V2.md', 'licenses'),
     ('LEGAL_TERCEROS', 'licenses/LEGAL_TERCEROS'),

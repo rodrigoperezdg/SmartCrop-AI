@@ -89,7 +89,7 @@ def mostrar_acerca_de(padre, logo, ruta_ilustracion, carpeta_licencias):
 
     informacion = QLabel(
         "<h2>SmartCrop AI</h2>"
-        "<p>Versión 2.0.0<br>Desarrollo: Rodrigo Pérez (Eskimal)</p>"
+        "<p>Versión 2.0.1<br>Desarrollo: Rodrigo Pérez (Eskimal)</p>"
         "<p>Licencia del código: GNU AGPL-3.0</p>"
         '<p><a href="https://github.com/rodrigoperezdg/SmartCrop-AI">Ver repositorio en GitHub</a></p>'
     )

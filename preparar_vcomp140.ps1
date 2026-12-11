@@ -1,10 +1,12 @@
+﻿param([string]$DestinationDirectory = (Join-Path $PSScriptRoot "dist\SmartCrop\_internal"))
+
 $ErrorActionPreference = "Stop"
 
 $raizBuildTools = "C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools"
-$carpetaSalida = Join-Path $PSScriptRoot "dist\SmartCrop\_internal"
+$carpetaSalida = $DestinationDirectory
 
 if (!(Test-Path $carpetaSalida)) {
-    throw "No existe dist\SmartCrop\_internal. Primero hay que compilar SmartCrop."
+    throw "No existe la carpeta de destino. Primero hay que compilar SmartCrop."
 }
 
 $raizRedist = Join-Path $raizBuildTools "VC\Redist\MSVC"
@@ -40,6 +42,11 @@ if ($hashOrigen -ne "55ABA23CDCD6484FBB06F4155B8CA75ADFCE7A881F10AFD0C49457165E6
 $destino = Join-Path $carpetaSalida "VCOMP140.DLL"
 
 Copy-Item $dll.FullName $destino -Force
+
+# Mantener la misma copia redistribuible en las ubicaciones del paquete.
+Get-ChildItem -LiteralPath $carpetaSalida -Filter "VCOMP140.DLL" -Recurse -File |
+    Where-Object { $_.FullName -ne [IO.Path]::GetFullPath($destino) } |
+    ForEach-Object { Copy-Item -LiteralPath $dll.FullName -Destination $_.FullName -Force }
 
 $hash = (Get-FileHash $destino -Algorithm SHA256).Hash
 

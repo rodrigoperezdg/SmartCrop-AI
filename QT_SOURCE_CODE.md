@@ -1,5 +1,7 @@
 # SmartCrop AI 1.0.0 / Store 1.0.1.0 — Fuentes de Qt / Qt for Python
 
+**Actualización v2 del 11/12/2026.** Se comprobó la instalación y ejecución de un MSIX 2.0.1.0 con Qt genuinamente modificado, mediante reconstrucción del paquete, firma propia y confianza local de equipo. `QT_MSIX_REPLACEMENT.md` contiene el procedimiento y `VALIDACION_V2.md` registra el alcance. Las secciones históricas siguientes conservan los resultados de las versiones anteriores.
+
 Este documento identifica los archivos fuente oficiales correspondientes a los componentes Qt detectados en la compilación tradicional 1.0.0 y en la compilación Store 1.0.1.0 de SmartCrop AI. **No constituye, por sí solo, una certificación de cumplimiento de LGPL.**
 
 ## Versiones y archivos fuente

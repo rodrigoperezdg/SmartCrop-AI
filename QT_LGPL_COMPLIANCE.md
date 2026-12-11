@@ -1,5 +1,7 @@
 # Qt / PySide6 / Shiboken6 — información de licencias de SmartCrop AI
 
+**Actualización v2 del 11/12/2026.** Se comprobó la instalación y ejecución de un MSIX 2.0.1.0 con Qt genuinamente modificado, mediante reconstrucción del paquete, firma propia y confianza local de equipo. `QT_MSIX_REPLACEMENT.md` contiene el procedimiento y `VALIDACION_V2.md` registra el alcance. Las secciones históricas siguientes conservan los resultados de las versiones anteriores.
+
 **Estado (5 de noviembre de 2026):** inventario y pruebas técnicas de la versión tradicional 1.0.0 y de la compilación Store 1.0.1.0, con obligaciones legales todavía pendientes. **No constituye una certificación de cumplimiento legal ni autoriza por sí solo la publicación.**
 
 ## Versiones identificadas

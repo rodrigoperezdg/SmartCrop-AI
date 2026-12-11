@@ -1,5 +1,7 @@
 # SmartCrop AI — Reconstrucción y sustitución de Qt 6.11.2
 
+**Actualización v2 del 11/12/2026.** Se comprobó la instalación y ejecución de un MSIX 2.0.1.0 con Qt genuinamente modificado, mediante reconstrucción del paquete, firma propia y confianza local de equipo. `QT_MSIX_REPLACEMENT.md` contiene el procedimiento y `VALIDACION_V2.md` registra el alcance. Las secciones históricas siguientes conservan los resultados de las versiones anteriores.
+
 **Alcance:** Windows x64, distribución independiente PyInstaller `onedir`. Guía basada en pruebas del 25/10 y 5/11/2026. **No acredita cumplimiento LGPL-3.0 en Microsoft Store ni permite concluir que se puedan sustituir DLL dentro de un MSIX instalado.**
 
 ## Fuentes oficiales

@@ -1,5 +1,5 @@
 ﻿#define MyAppName "SmartCrop AI"
-#define MyAppVersion "2.0.0"
+#define MyAppVersion "2.0.1"
 #define MyAppPublisher "Rodrigo Pérez"
 #define MyAppExeName "SmartCrop.exe"
 

@@ -1008,5 +1008,16 @@
         "sha256": "0598064c7d2718e38d7914a7d08343b2fa008e3bea9ebba2aa7a6ffa5900dd64"
       }
     ]
+  },
+  {
+    "nombre": "CPython",
+    "version": "3.14.7",
+    "tipo": "runtime",
+    "licencias_recopiladas": [
+      {
+        "archivo": "LEGAL_TERCEROS/paquetes_v2/CPython_3.14.7/LICENSE.txt",
+        "sha256": "935cf13e19f8c31b497d20b05d73623431a226b230c3599bc30fa3348979bc68"
+      }
+    ]
   }
 ]

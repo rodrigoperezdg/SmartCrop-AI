@@ -6,11 +6,11 @@ Revisión del 11 de diciembre de 2026. El estado de publicación se conserva en 
 
 El MSIX 2.0.0.0 analizado tiene SHA-256 `E4D471E826DCADA40F9483CB7E67C38DA01CF21104DB18F6126E2E1F6005C19B`. El ejecutable contiene `main_store` y `smartcrop_acerca`. La compilación utilizó el código v2 de este repositorio y el entorno registrado en `requirements_v2_lock.txt`.
 
-La revisión de empaquetado 2.0.0.1 incorpora los avisos adicionales de esta revisión. Conserva el ejecutable de 2.0.0.0. Para reconstruirla se usa `SmartCrop_Store.spec` y `build_store_msix.ps1`, con la plantilla actual. `BUILD_STORE_FROM_SOURCE.md` describe el procedimiento y las limitaciones de reproducibilidad binaria.
+La revisión 2.0.1.0 incorpora los avisos adicionales de esta revisión y actualiza el número de versión visible a 2.0.1. La revisión intermedia 2.0.0.1 fue rechazada por Store, que exige que el cuarto componente sea cero. Para reconstruirla se usa `SmartCrop_Store.spec` y `build_store_msix.ps1`, con la plantilla actual. `BUILD_STORE_FROM_SOURCE.md` describe el procedimiento y las limitaciones de reproducibilidad binaria.
 
 ## Inventario y avisos
 
-`LICENCIAS_V2_INVENTARIO.json` registra 49 distribuciones y 179 documentos recopilados en `LEGAL_TERCEROS/paquetes_v2`. La selección se obtuvo cruzando los módulos de `PYZ-00.toc` con los metadatos del entorno, más OpenCV y PyInstaller. Es una selección conservadora por distribución. No acredita que todos los módulos de cada distribución estén presentes ni cubre por sí sola todas las dependencias enlazadas estáticamente.
+`LICENCIAS_V2_INVENTARIO.json` registra 49 distribuciones de Python y el runtime CPython, con 180 documentos recopilados en `LEGAL_TERCEROS/paquetes_v2`. La selección se obtuvo cruzando los módulos de `PYZ-00.toc` con los metadatos del entorno, más OpenCV y PyInstaller. Es una selección conservadora por distribución. No acredita que todos los módulos de cada distribución estén presentes ni cubre por sí sola todas las dependencias enlazadas estáticamente.
 
 Se conservaron los avisos originales y los textos declarados por los paquetes. El aviso BSD de `nvidia-ml-py` se extrajo de la cabecera de `pynvml.py`, porque su distribución no incorpora un archivo de licencia separado. Se agregaron los documentos de procedencia y reconstrucción de Qt al empaquetado.
 
@@ -26,7 +26,9 @@ Referencia del proveedor sobre licencias y código abierto. https://docs.ultraly
 
 Se encontraron seis bibliotecas Qt en la distribución, `Qt6Core`, `Qt6Gui`, `Qt6Network`, `Qt6OpenGL`, `Qt6Svg` y `Qt6Widgets`. Los tres archivos fuente de Qt 6.11.2, Qt SVG y Qt for Python se conservaron en `QT_SOURCES/` y sus hashes coinciden con `QT_SOURCE_CODE.md`.
 
-La prueba histórica de bibliotecas modificadas se realizó fuera del MSIX. Sigue pendiente demostrar y documentar una vía para que el destinatario instale y ejecute bibliotecas modificadas con la distribución MSIX y revisar la suficiencia de los materiales de compilación y los términos aplicables. Este punto permanece abierto para certificación de licencias.
+La prueba instalada del 11/12/2026 confirmó una vía de reconstrucción y firma propia del paquete completo. Windows actualizó la v1 oficial a un MSIX 2.0.1.0 que contenía Qt Base recompilado y `Qt6Core.dll` con el marcador `smartcrop_qt_lgpl_test_marker`. La DLL instalada tuvo SHA-256 `078E92FD47B7B16F7678ABFD8AE485D47E7D3B3190CFB89AC6827C703E36EE6D` y el proceso de SmartCrop cargó ese módulo y abrió una ventana que respondía. El archivo marcador de LocalState se conservó. Se restauraron la v1 oficial y los datos, y se retiró el certificado temporal con su clave.
+
+`QT_MSIX_REPLACEMENT.md` documenta la vía comprobada, que requiere privilegios de administrador para establecer la confianza del certificado local. `QT_SOURCES/smartcrop-qt-marker.patch` conserva la modificación probada. La evaluación de suficiencia de materiales, términos de la tienda y obligaciones completas de la licencia se mantiene diferenciada de esta prueba técnica.
 
 Qt exige facilitar las fuentes correspondientes y la información de instalación que corresponda, y advierte sobre posibles conflictos con tiendas de aplicaciones. https://www.qt.io/development/open-source-lgpl-obligations
 
@@ -46,13 +48,21 @@ Referencias del titular. https://github.com/xinntao/Real-ESRGAN-ncnn-vulkan/blob
 
 ## Runtime de Microsoft
 
-El paquete mantiene `_internal/shiboken6/VCOMP140.DLL`, versión 14.24.28127.4. La licencia y los derechos de redistribución aplicables al desarrollador siguen pendientes de confirmación. La firma de Microsoft y una prueba funcional no cierran ese punto.
+La revisión 2.0.1.0 usa `VCOMP140.DLL` 14.44.35211.0 desde `Visual Studio 2022/BuildTools/VC/Redist/MSVC/14.44.35112/x64/Microsoft.VC143.OpenMP`. Las copias de la raíz de `_internal` y de `shiboken6` tienen SHA-256 `55ABA23CDCD6484FBB06F4155B8CA75ADFCE7A881F10AFD0C49457165E677164`. El origen tiene firma válida. `preparar_vcomp140.ps1` verifica versión, firma y hash y prepara las ubicaciones de la distribución. Se completó una exportación 96×96 a 384×384 mediante el ejecutable compilado de Real-ESRGAN utilizando esta carpeta.
+
+El usuario autorizó aceptar los términos de Visual Studio Community 2022 para SmartCrop de código abierto y su instalación se completó. La instancia Community 2022 registrada tiene versión de instalación 17.14.37930.15. La base documental de redistribución de los archivos sin modificar de VC/Redist es la lista de Microsoft y sus términos, para un usuario debidamente licenciado de Visual Studio. El archivo preparado procede de ese árbol redistribuible.
+
+Referencias de Microsoft. https://learn.microsoft.com/en-us/visualstudio/releases/2022/redistribution · https://visualstudio.microsoft.com/license-terms/vs2022-ga-community/
 
 ## Actualización instalada
 
-La versión oficial 1.0.1.0 se instaló desde Microsoft Store. La instalación directa del MSIX 2.0.0.0 sin firma fue rechazada con `0x800B0100`. Se autorizó una prueba con certificado temporal limitado al usuario actual. La copia de prueba se firmó correctamente y se agregó confianza en `CurrentUser/TrustedPeople`. Windows rechazó la actualización con `0x800B0109`, al requerir confianza de certificado raíz para el paquete. La confianza y la clave temporales se retiraron al terminar. La versión instalada sigue siendo 1.0.1.0 firmada por Store. No se completó una actualización instalada.
+La versión oficial 1.0.1.0 se instaló desde Microsoft Store. La instalación directa del MSIX sin firma fue rechazada con `0x800B0100`. Una primera prueba con confianza limitada al usuario fue rechazada con `0x800B0109` y se retiró ese certificado.
 
-La comparación de manifiestos confirma que nombre, publisher, arquitectura y destino Windows.Desktop se conservan, y que la versión aumenta. Estos controles estructurales no sustituyen la prueba de instalación y ejecución de una actualización.
+Tras autorización expresa se realizó una segunda prueba con un certificado de código temporal confiado en `LocalMachine/TrustedPeople`. Windows actualizó la instalación oficial 1.0.1.0 a la copia de pruebas 2.0.0.1. El archivo marcador de `LocalState` conservó su contenido. La activación mediante `shell:AppsFolder` abrió una ventana de SmartCrop que respondió durante la comprobación de arranque. No se realizó en esa prueba una exportación interactiva completa.
+
+La prueba finalizó con retirada de la confianza y de la clave del certificado temporal, reinstalación de la versión oficial 1.0.1.0 desde Store y restauración de la copia de datos. Los cinco resultados de instalación, conservación del marcador, apertura de ventana, limpieza de confianza y restauración de Store fueron satisfactorios. Una segunda prueba instalada verificó 1.0.1.0 → 2.0.1.0 con Qt modificado, el marcador de datos y la carga del módulo modificado. La restauración del contenido del marcador también se verificó después de reinstalar Store.
+
+La comparación de manifiestos confirma que nombre, publisher, arquitectura y destino Windows.Desktop se conservan, y que la versión aumenta.
 
 La firma de pruebas no es la firma de Microsoft Store. Una actualización distribuida por Store conserva una validación adicional pendiente hasta disponer de ese paquete firmado por Microsoft.
 
@@ -62,9 +72,9 @@ Referencia de Microsoft sobre firma y confianza de MSIX. https://learn.microsoft
 
 Pendientes de cierre antes de declarar completada la revisión de licencias de la publicación.
 
-- Mecanismo e información de instalación de Qt modificado para la distribución MSIX.
-- Condiciones específicas de los pesos NCNN y derechos aplicables a VCOMP140.DLL.
+- Evaluación conjunta de suficiencia de materiales de fuentes, instalación y términos de la tienda. La vía técnica de MSIX modificado está comprobada y documentada.
+- Aclaración del alcance de la licencia de los pesos NCNN. La procedencia y los avisos están comprobados. El fundamento de redistribución del runtime de Microsoft se registra arriba.
 - Cobertura completa de dependencias nativas transitivas y materiales de fuentes correspondientes.
-- Resultado y alcance de la prueba de actualización instalada.
+- Repetición de la comprobación con el paquete final firmado por Microsoft Store. La actualización con firma temporal está probada con el alcance descrito arriba.
 
 La validación técnica de Partner Center se registra por separado de estos puntos.
