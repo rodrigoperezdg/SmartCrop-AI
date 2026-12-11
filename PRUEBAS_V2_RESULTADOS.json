@@ -1,0 +1,34 @@
+{
+  "fecha": "2026-12-11",
+  "paquete": {
+    "file": "SmartCropAI_2.0.1.0_Store.msix",
+    "version": "2.0.1.0",
+    "sha256": "52ff714ca2ad2772403371deaa4e772a1f071f6c120517dac569cee1e61e4315",
+    "license_documents": 180,
+    "executable_sha256": "24803bbfa924846fcead7bdb33df1508fcf242b6de3a20e64a53e2ebdc49b1b5"
+  },
+  "commit_fuentes_ejecutable": "e6bfe0afead3f45a22da9e829df0aacc817909b4",
+  "actualizacion_instalada": {
+    "baseline": "1.0.1.0",
+    "installedVersion": "2.0.1.0",
+    "upgradeInstalled": true,
+    "dataPreserved": true,
+    "windowOpened": true,
+    "runtimeHashVerified": true,
+    "restoredDataVerified": true,
+    "trustRemoved": true,
+    "storeRestored": true
+  },
+  "qt_modificado": {
+    "installedVersion": "2.0.1.0",
+    "qtModifiedHash": "078E92FD47B7B16F7678ABFD8AE485D47E7D3B3190CFB89AC6827C703E36EE6D",
+    "qtModifiedLoaded": true,
+    "qtMarkerVerified": true,
+    "dataPreserved": true,
+    "windowOpened": true,
+    "restoredDataVerified": true,
+    "trustRemoved": true,
+    "storeRestored": true
+  },
+  "alcance": "Pruebas locales con copia firmada temporalmente, activación normal y comprobación de un marcador de LocalState. Exportación adicional de Real-ESRGAN con el runtime preparado fuera de MSIX. Los datos del paquete firmado coinciden con el MSIX final, salvo sus estructuras de firma."
+}
