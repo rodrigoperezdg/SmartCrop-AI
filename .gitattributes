@@ -8,3 +8,6 @@
 *.bin binary
 *.param binary
 *.pt binary
+
+# Conservar los bytes usados por el inventario SHA-256 de licencias.
+LEGAL_TERCEROS/paquetes_v2/** -text
