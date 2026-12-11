@@ -1,0 +1,32 @@
+{
+  "version": "2.0.2.0",
+  "msix_sha256": "18e84902311b68d9bad6c60676b9a657751eac4e425960da0038db8367779793",
+  "msix_bytes": 371199056,
+  "payload_files_compared": 14201,
+  "payload_differences": [],
+  "native_files_classified": 132,
+  "native_audit_errors": [],
+  "ui": {
+    "startup": true,
+    "four_input_formats_imported": [
+      "JPEG",
+      "PNG",
+      "WebP",
+      "AVIF"
+    ],
+    "batch_dialog_result": "Se exportaron 4 de 4 imágenes (JPG).",
+    "output_artifacts": 1,
+    "known_issue": "Los cuatro archivos tenían el mismo nombre base entrada y sobrescribieron entrada_smartcrop.jpg; no se prueba conservación de cuatro salidas distintas.",
+    "about_version": "2.0.2",
+    "lgpl_notice_visible": true,
+    "license_text_and_tabs_visible": true
+  },
+  "microsoft_preparation_end_to_end": true,
+  "certification_ready": false,
+  "pending": [
+    "Intel OpenMP redistribution designation and terms",
+    "Real-ESRGAN NCNN weights clarification"
+  ],
+  "store_draft": "No reemplazado; conserva 2.0.1.0.",
+  "comparison_method": "MSIX URI-escaped entry names decoded with urllib.parse.unquote before byte comparison"
+}

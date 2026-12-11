@@ -1,3 +1,35 @@
+# Avisos de terceros — actualización de empaquetado 2.0.2
+
+La revisión adicional del 11/12/2026 se documenta en `LICENCIAS_REVISION_2.md`.
+Este texto acompaña avisos originales en `LEGAL_TERCEROS`, textos LGPL/GPL y
+materiales de fuentes descritos en `FUENTES_TERCEROS.md`. Los componentes de
+terceros conservan sus propias licencias; AGPL se aplica al código de SmartCrop.
+
+Qt, PySide6 y Shiboken6 se utilizan bajo GNU LGPL v3. Se publican las fuentes
+exactas 6.11.2 de Qt Base, SVG, Image Formats y Qt for Python, sus avisos de
+terceros y la información de instalación/sustitución. Se permite modificar y
+sustituir estas bibliotecas y realizar ingeniería inversa de la aplicación para
+depurar esas modificaciones conforme a LGPL. Ver `QT_MSIX_REPLACEMENT.md`.
+
+Ultralytics 8.4.157, THOP 2.2.5 y Platform 0.1.104 se distribuyen bajo AGPL;
+certifi 2026.10.23 bajo MPL-2.0. Sus fuentes exactas, licencias y scripts de
+construcción se ofrecen junto al código de la aplicación.
+
+La aplicación usa CPython 3.14.7 con sus avisos originales y las licencias
+adicionales de OpenSSL 3.5.7 (Apache-2.0), Expat 2.8.2 (MIT) y zlib 1.3.2
+(zlib). SQLite 3.50.4 se ofrece en dominio público por sus autores, con la
+salvedad de que las condiciones aplicables dependen de la jurisdicción.
+
+Los archivos de Microsoft conservan sus términos propios, descritos en
+`RUNTIME_MICROSOFT.md`. Las condiciones de Intel OpenMP permanecen pendientes
+de resolver; no se licencia esa DLL como BSD ni se declara listo el envío.
+
+En esta revisión no se empaquetan pi-heif, libheif, libde265, Tcl/Tk, Mesa
+OpenGL por software ni el backend de video FFmpeg de OpenCV. Las menciones a
+ellos en el registro histórico siguiente corresponden a versiones previas.
+
+## Registro histórico y avisos adicionales
+
 # Componentes de terceros — SmartCrop AI
 
 Este documento identifica los principales componentes de terceros usados por SmartCrop AI. Se basa en el inventario de la compilación de prueba y en las versiones verificadas en el entorno de desarrollo; **no sustituye una auditoría de licencias del paquete final**.

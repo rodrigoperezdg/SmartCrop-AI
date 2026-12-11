@@ -1,3 +1,28 @@
+# Materiales adicionales de reconstrucción — revisión 2.0.2
+
+La configuración completa observada del Qt Base recompilado para la prueba se
+ofrece en `QT_SOURCES/QtBase_configuracion_prueba.txt` y sus opciones de CMake en
+`QT_SOURCES/QtBase_opciones_prueba.txt`. El parche está en
+`QT_SOURCES/smartcrop-qt-marker.patch`. Son materiales de la reconstrucción de
+prueba, no una afirmación de igualdad binaria con las ruedas oficiales.
+
+También se publica Qt Image Formats 6.11.2, necesario para los plugins de TIFF,
+WebP, ICNS, TGA y WBMP. Para reconstruir SVG e Image Formats, extraer los archivos
+correspondientes y usar `qt-configure-module.bat` de la instalación de Qt Base,
+seguido por `cmake --build` y `cmake --install` para cada módulo. Para PySide y
+Shiboken, el archivo `pyside-setup` incluye su `setup.py`, `pyproject.toml`, CMake
+y documentación de construcción; seleccionar el mismo Python y Qt, y los
+módulos Core, Gui y Widgets. Se necesita también la dependencia de desarrollo
+Clang indicada por ese árbol. No se verificó una reconstrucción completa nueva
+de esos tres módulos durante esta revisión. El reemplazo probado utilizó Qt
+Base y su plugin de plataforma recompilados con las interfaces 6.11.2.
+
+Los fuentes publicados incluyen los scripts originales de los cuatro módulos.
+`FUENTES_TERCEROS.md` localiza los materiales, y `QT_MSIX_REPLACEMENT.md` describe
+la instalación con modificaciones mediante firma propia.
+
+## Registro histórico de reconstrucción probada
+
 # SmartCrop AI — Reconstrucción y sustitución de Qt 6.11.2
 
 **Actualización v2 del 11/12/2026.** Se comprobó la instalación y ejecución de un MSIX 2.0.1.0 con Qt genuinamente modificado, mediante reconstrucción del paquete, firma propia y confianza local de equipo. `QT_MSIX_REPLACEMENT.md` contiene el procedimiento y `VALIDACION_V2.md` registra el alcance. Las secciones históricas siguientes conservan los resultados de las versiones anteriores.

@@ -1,0 +1,34 @@
+[
+  {
+    "package": "ultralytics",
+    "version": "8.4.157",
+    "filename": "ultralytics-8.4.157.tar.gz",
+    "sha256": "e6ca945f26f7c642a742439115787c9bfe4379a017180aa9b8fb952feab2f127",
+    "url": "https://files.pythonhosted.org/packages/3f/40/ab1dabd033848514c5cf2ac5de5eddfa93cd88d9ec46eb0b8c0d81e19140/ultralytics-8.4.157.tar.gz",
+    "size": 1234355
+  },
+  {
+    "package": "ultralytics-thop",
+    "version": "2.2.5",
+    "filename": "ultralytics_thop-2.2.5.tar.gz",
+    "sha256": "ad2ed5b829497b541cdf3b1aaa0dc82c468ad5eb77ba8a999f84e31da1b70984",
+    "url": "https://files.pythonhosted.org/packages/af/36/d7fdbcd8b19a78fc7f8d8c5398af9c7049d3faa1a0a7c08c377f5af2fdfa/ultralytics_thop-2.2.5.tar.gz",
+    "size": 40247
+  },
+  {
+    "package": "ultralytics-platform",
+    "version": "0.1.104",
+    "filename": "ultralytics_platform-0.1.104.tar.gz",
+    "sha256": "1e2e6606876b9d548d8079b31a7347188f3d423b83dd1678fa0a054d64be65bd",
+    "url": "https://files.pythonhosted.org/packages/c0/5c/e66580606637f94201c7dc63a6d420997c19bdd5d548da1da23dc175e8c5/ultralytics_platform-0.1.104.tar.gz",
+    "size": 93081
+  },
+  {
+    "package": "certifi",
+    "version": "2026.10.23",
+    "filename": "certifi-2026.10.23.tar.gz",
+    "sha256": "a9895e6e2758b371e0545e321a3a8fd1fcfd9829ada8824a936dfb16aaaf36cd",
+    "url": "https://files.pythonhosted.org/packages/fd/11/b524cbd9bbdaca58608e4cf4053fd463417549e1959fa8d3aa18319f9555/certifi-2026.10.23.tar.gz",
+    "size": 136225
+  }
+]

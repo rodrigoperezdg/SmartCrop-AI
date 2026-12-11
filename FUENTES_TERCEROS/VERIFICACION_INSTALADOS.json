@@ -1,0 +1,26 @@
+[
+  {
+    "package": "ultralytics",
+    "version": "8.4.157",
+    "files_verified": 241,
+    "different_or_missing": []
+  },
+  {
+    "package": "ultralytics-thop",
+    "version": "2.2.5",
+    "files_verified": 7,
+    "different_or_missing": []
+  },
+  {
+    "package": "ultralytics-platform",
+    "version": "0.1.104",
+    "files_verified": 25,
+    "different_or_missing": []
+  },
+  {
+    "package": "certifi",
+    "version": "2026.10.23",
+    "files_verified": 6,
+    "different_or_missing": []
+  }
+]

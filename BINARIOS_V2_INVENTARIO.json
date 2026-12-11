@@ -1,0 +1,2376 @@
+{
+  "version_candidata": "2.0.2.0",
+  "binarios": [
+    {
+      "archivo": "_internal/_asyncio.pyd",
+      "sha256": "f9594a2a4f45570dbfdf1f3471194ae7b27dc117c54b9af6bc22df9c93830f8b",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_bz2.pyd",
+      "sha256": "b938073c85cf6b9fe80556d7899ed1901e5e60b7adea2832442376239fb36b36",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_ctypes.pyd",
+      "sha256": "408cc4e7a22ffa418ca52f5e13fe9268a3c50a2bc9de02b0530b555ef591bc5a",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "OLEAUT32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libffi-8.dll",
+        "ole32.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_decimal.pyd",
+      "sha256": "bc3a61685825ae37a4cd2b2b87fa27af12e01575c4f920788ea806e6781a2c79",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_elementtree.pyd",
+      "sha256": "d8a17f9c831e313b440e19e0d26e6c0e7ed830ff1f657887cbc26664d6ef4973",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_hashlib.pyd",
+      "sha256": "5933ef5eda7c0bca0b3874a6e2c5f13b91b8f2cfc29bc46160df3212a1dbee79",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libcrypto-3.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_lzma.pyd",
+      "sha256": "d2abf8db7fb0cf6285663b177991691a41b37e215c3d71fd087a98d8ec1bee63",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_multiprocessing.pyd",
+      "sha256": "cea83c9bf3131d079c20066b626f67ab33021b476777be2d7be26d1fa5e4eb66",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_overlapped.pyd",
+      "sha256": "1d7028683e6ec50c159139238f90a6c8431ece139a4764900ca11c941ba05d46",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_polars_runtime_32/_polars_runtime.pyd",
+      "sha256": "0a16fb75c7a8c8c0cfed347cea9383e7d19acc45ef91248e0ada342d14883077",
+      "propietario": "polars-runtime-32",
+      "version": "2.1.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "advapi32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "bcryptprimitives.dll",
+        "crypt32.dll",
+        "kernel32.dll",
+        "ntdll.dll",
+        "oleaut32.dll",
+        "pdh.dll",
+        "powrprof.dll",
+        "psapi.dll",
+        "python3.dll",
+        "shell32.dll",
+        "userenv.dll",
+        "ws2_32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_queue.pyd",
+      "sha256": "2fd8668f52b34d0e71ae48784bd2e7d35e5d99df6f641edb0fc279235a187c8e",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_socket.pyd",
+      "sha256": "02265dd0d0287f3ffd287ea5d8e3c918a5a056e8ef2c4529857f5e84ec9e2519",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "RPCRT4.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_sqlite3.pyd",
+      "sha256": "ec9694e5929747e93e05bc32427d24350dc4de5074b61a37bc961c3048794a67",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll",
+        "sqlite3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_ssl.pyd",
+      "sha256": "4cfb154c7cc525d57020c0e64f2dd876a78b46cd38419446392478de6b7b13b8",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "CRYPT32.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "libcrypto-3.dll",
+        "libssl-3.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_uuid.pyd",
+      "sha256": "fbfd7fe8583b346ba20b174b2510c0830237f5092bdf9fc26da9d6b25b018385",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "RPCRT4.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_wmi.pyd",
+      "sha256": "b6fd41f079da0c0054829855360e88b8b762f5c42bb474c2fa02eae367839ad2",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "OLEAUT32.dll",
+        "PROPSYS.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ole32.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_zoneinfo.pyd",
+      "sha256": "07469c7fc221663e423a2e6023a5b2ead3b10d0b40eb297887f4447a1ff1b2a3",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/_zstd.pyd",
+      "sha256": "33c6eca99470c3eb9d776b617c550ad41b002a668336f062a9ab7be677a7409a",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/charset_normalizer/cd.cp314-win_amd64.pyd",
+      "sha256": "2fc82a309cdd4499e5dba1a87671f9ac3a3a35e44008afafd7867888d400f3a3",
+      "propietario": "charset-normalizer",
+      "version": "3.5.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/charset_normalizer/md.cp314-win_amd64.pyd",
+      "sha256": "ca72897ac6a6aca48bac72b409bb3cbe6326b755b37d733cad731d5624e17f79",
+      "propietario": "charset-normalizer",
+      "version": "3.5.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/concrt140.dll",
+      "sha256": "7707c325b7cc7a238b6d49113415606095d34b71fd87d9bd0fa02c4996cf0a0e",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/contourpy/_contourpy.cp314-win_amd64.pyd",
+      "sha256": "574a46d3b0ba6712955ddf0f355b95abb63dd2ac15edd16913ccafc31e36d759",
+      "propietario": "contourpy",
+      "version": "1.4.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/cv2/cv2.pyd",
+      "sha256": "213a5b585f8043ce8d840638dc6e6fab0250cb869738deea04da006ab65df8e4",
+      "propietario": "opencv-python",
+      "version": "4.12.0.88",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "COMDLG32.dll",
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "MF.dll",
+        "MFPlat.DLL",
+        "MFReadWrite.dll",
+        "OLEAUT32.dll",
+        "SHLWAPI.dll",
+        "USER32.dll",
+        "WSOCK32.dll",
+        "d3d11.dll",
+        "dxgi.dll",
+        "ole32.dll",
+        "python3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/kiwisolver/_cext.cp314-win_amd64.pyd",
+      "sha256": "933c9b5cddd28435706cea54f82c6c96a7a349878bc6979b05a5dc4d60cbee99",
+      "propietario": "kiwisolver",
+      "version": "1.5.1",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/lap/_lapjv.cp314-win_amd64.pyd",
+      "sha256": "6451f105190eb936f2faad207ad4ce3a1106f4a54ac602439491d3e942bcb6a4",
+      "propietario": "lap",
+      "version": "0.5.14",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/libcrypto-3.dll",
+      "sha256": "53c529145339fb042a3dcd3a09c2d7753204f8b4fc79d99e0d31e69a33985958",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "ADVAPI32.dll",
+        "CRYPT32.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/libffi-8.dll",
+      "sha256": "eff52743773eb550fcc6ce3efc37c85724502233b6b002a35496d828bd7b280a",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/libssl-3.dll",
+      "sha256": "b17a87979862d19241edc4318f967e24c3ec356ed6c2368f561179fab2311001",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "libcrypto-3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/markupsafe/_speedups.cp314-win_amd64.pyd",
+      "sha256": "9acd51b1f7e9a91afb41cf8a357061fe1ffc7ff23c3bc0b9498544eb7a02772d",
+      "propietario": "MarkupSafe",
+      "version": "3.0.4",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/matplotlib/_c_internal_utils.cp314-win_amd64.pyd",
+      "sha256": "b1d95db8da05b0014b020195b1734b8315ab4bf84ec56e52584c6be52b4153c6",
+      "propietario": "matplotlib",
+      "version": "3.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "SHELL32.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ole32.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/matplotlib/_image.cp314-win_amd64.pyd",
+      "sha256": "331042f0586b374b37d797238d4cd65072fa603eae802c432c0ef69299c1c315",
+      "propietario": "matplotlib",
+      "version": "3.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/matplotlib/_path.cp314-win_amd64.pyd",
+      "sha256": "9acbe8c81e487af2d7564a9f6dc4085c8c28a944bad73a2df654da2c65d3ed68",
+      "propietario": "matplotlib",
+      "version": "3.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/matplotlib/_qhull.cp314-win_amd64.pyd",
+      "sha256": "8b2545e2306102b1970237f4dc76aea7fe74164c0cefeae26a33f1dca445b560",
+      "propietario": "matplotlib",
+      "version": "3.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/matplotlib/_tri.cp314-win_amd64.pyd",
+      "sha256": "fff3d2bd7045321177b15d978284a931e17bac3706dc57e5dd7169d07c000fd4",
+      "propietario": "matplotlib",
+      "version": "3.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/matplotlib/backends/_backend_agg.cp314-win_amd64.pyd",
+      "sha256": "2096bf1eaaca7aca09c2d3b786c1e248f52305d06f16f1e39471f3607a4daaae",
+      "propietario": "matplotlib",
+      "version": "3.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/matplotlib/ft2font.cp314-win_amd64.pyd",
+      "sha256": "2222eb903bd5b0ae708cc526706d052bd2bad0942eeaa7e893280a95d2f3b9e7",
+      "propietario": "matplotlib",
+      "version": "3.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/msvcp140.dll",
+      "sha256": "dc1a23807996fa7876a73df67568e1d447e11c100bdcd55bd93c16102b342264",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/msvcp140_1.dll",
+      "sha256": "bc62834072e3e2174924d486140e2dc4cac49f051122146a26373bcefc7404ee",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/msvcp140_2.dll",
+      "sha256": "04f59ef26e5b13b0cacf3eb23b4cb31bb6eb6f82d488bb9621787f9fd291a95e",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/MSVCP140_ATOMIC_WAIT.dll",
+      "sha256": "060d73773fe26183a3ec3bc4dc2e3c0823d64699abb12a599f8a3793e16e968b",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "ADVAPI32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/msvcp140_codecvt_ids.dll",
+      "sha256": "a60dae421c4bc9f027a62096452082b42cc426ad3312c6ba4f3cf68ec9ab4032",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/_core/_multiarray_tests.cp314-win_amd64.pyd",
+      "sha256": "5886b08e459b9ce0d9966ed19293fd5390b0286dc9fcd18f9920fad3f8611373",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/_core/_multiarray_umath.cp314-win_amd64.pyd",
+      "sha256": "50ed12965c33fcfe126e132371603b736261797131d93da9347727e39b513866",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/fft/_pocketfft_umath.cp314-win_amd64.pyd",
+      "sha256": "4df0b0f176a5a4b7732e1712ed577159f9fc36afeab80c8b2be4031452bc262a",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/linalg/_umath_linalg.cp314-win_amd64.pyd",
+      "sha256": "d8ccd89fb155af9aac591733cc31336177cfa97a3da6491ac530af64335db60a",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/_bounded_integers.cp314-win_amd64.pyd",
+      "sha256": "b8651d290b3d53fc3b58cba6398c72236d6caedd97b5e6e04e027db2b84af244",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/_common.cp314-win_amd64.pyd",
+      "sha256": "559b17a6db35292c804a308b1bd0a3899597f8476e6f5894dbc3e57b4b542970",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/_generator.cp314-win_amd64.pyd",
+      "sha256": "318e20598a3ba03426fe72f1db90c4f09e5c36fb8df2aeee00a9e47bd3a58e33",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/_mt19937.cp314-win_amd64.pyd",
+      "sha256": "34f71e7c2414d00c63a9ab56a66b100714ff784c889487c07d97eb07ebdc3fe8",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/_pcg64.cp314-win_amd64.pyd",
+      "sha256": "30cecd3ef92c1bcb5d890385ab833500e6cf11acb5ff6e09db20b29a85e0b425",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/_philox.cp314-win_amd64.pyd",
+      "sha256": "503dfdc2b5c314c17f5ee210d9c1002bc7958415deb15732ab234b89c8f7d296",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/_sfc64.cp314-win_amd64.pyd",
+      "sha256": "f7f08bbf4249d761df3154dc410a35cb129ff3e6502fccabd95680911b591b7b",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/bit_generator.cp314-win_amd64.pyd",
+      "sha256": "2c13b90b17987484a10fbcbc557d2c0772528d157b9bfebcf67ebda4fc00271b",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/numpy/random/mtrand.cp314-win_amd64.pyd",
+      "sha256": "59c58f0f670c6288cbdb1a81d91fb9a302877c13b93ef9b360f2c86cd22279ea",
+      "propietario": "numpy",
+      "version": "2.2.6",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PIL/_avif.cp314-win_amd64.pyd",
+      "sha256": "d8bd3032b72992a8166144a4063bae4a55c0f178d237454f17102301731e912a",
+      "propietario": "pillow",
+      "version": "12.3.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PIL/_imaging.cp314-win_amd64.pyd",
+      "sha256": "d823c0e3b54035d08703bb427c553c956c2607b79395f2952e17a5447c5f1105",
+      "propietario": "pillow",
+      "version": "12.3.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PIL/_imagingcms.cp314-win_amd64.pyd",
+      "sha256": "dff90929dbeb9d51eebf09f4454d0beb65775f7644145a63d66fa8ca9f5a96fd",
+      "propietario": "pillow",
+      "version": "12.3.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PIL/_imagingft.cp314-win_amd64.pyd",
+      "sha256": "93c3ca5a3e7119897be9825a0a4228d485410fc8f1e42257edf7e89052c79bce",
+      "propietario": "pillow",
+      "version": "12.3.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PIL/_imagingmath.cp314-win_amd64.pyd",
+      "sha256": "a7b3d6e462d338744694bc332f9f6f9c5717d532b7a74ad2762b3289521d0d9e",
+      "propietario": "pillow",
+      "version": "12.3.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PIL/_webp.cp314-win_amd64.pyd",
+      "sha256": "f4d851381d1bd937753ba78e951c96a85f3a6c5ac402beec23fc13fdb6d45198",
+      "propietario": "pillow",
+      "version": "12.3.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/pillow_avif/_avif.cp314-win_amd64.pyd",
+      "sha256": "f6ec1bfde906d3c90a8ef3ffc96e711b11f91be503439d97e337ed8d822a5a4d",
+      "propietario": "pillow-avif-plugin",
+      "version": "1.6.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "ntdll.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/psutil/_psutil_windows.pyd",
+      "sha256": "0035450801bd7d938e9e146c5ec28e619cb5a5f4a18cdc53ac7e9734c7f94f78",
+      "propietario": "psutil",
+      "version": "7.2.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "POWRPROF.dll",
+        "PSAPI.DLL",
+        "SHELL32.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "pdh.dll",
+        "python3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/pyexpat.pyd",
+      "sha256": "e34347c4e11b2ecc57df2ce1627ba7f98fd076e9df59951e9034f5aa8e95a2fc",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/MSVCP140.dll",
+      "sha256": "dc1a23807996fa7876a73df67568e1d447e11c100bdcd55bd93c16102b342264",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/MSVCP140_1.dll",
+      "sha256": "bc62834072e3e2174924d486140e2dc4cac49f051122146a26373bcefc7404ee",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/MSVCP140_2.dll",
+      "sha256": "04f59ef26e5b13b0cacf3eb23b4cb31bb6eb6f82d488bb9621787f9fd291a95e",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/generic/qtuiotouchplugin.dll",
+      "sha256": "aa9080fa8b1c3cf4d3790c1eecf4a1f5c796ce58f31f80910357578f20fd80ac",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "Qt6Network.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/iconengines/qsvgicon.dll",
+      "sha256": "5bb97b6f114682ae0b5f42b23b6818aece6499bad88dac80a138efa8a88c12bc",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "Qt6Svg.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qgif.dll",
+      "sha256": "d301d7e9a68327692e4c76faa6b125517730b22c68f4de7f09fda9d4ac0ddee1",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qicns.dll",
+      "sha256": "49db148fea9f01e9953fd0a771d16cfaf364599f07aab3634d4f5c7c25abd78a",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qico.dll",
+      "sha256": "1684fd56f1758167f7b3ac011264ae5859b3cf6113e381626ec3dc1d3122fe52",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qjpeg.dll",
+      "sha256": "6517345ac19f5c489daeadc029d0018bbdc09d8e1031c60d714557972f22c6d4",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qsvg.dll",
+      "sha256": "4b7d65ba39be58cb469b54b5fdee2987871d67e5050cd70724016e09966e54f6",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "Qt6Svg.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qtga.dll",
+      "sha256": "6b0381150070fcd4224597fe73c68b47055b30b418aa14794c94c5007d14ca5d",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qtiff.dll",
+      "sha256": "3d6ea04da215ee2a9459399fb9f6d73cad8787944b9d450399025bcd39d020b5",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qwbmp.dll",
+      "sha256": "1a4596509987e9557edda69ed13cdd0d33f4ebda72e464ddc00a566bec05f151",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/imageformats/qwebp.dll",
+      "sha256": "6b2c53cc4423140c29a6a1eb6dd908016e09d794b5739a05a3a39c8c49a0df8a",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/platforms/qdirect2d.dll",
+      "sha256": "56f41ad523d016fe2cf2c90fae158e21766d1fcd021bced1a3704c6da0f00c98",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "COMDLG32.dll",
+        "DWrite.dll",
+        "GDI32.dll",
+        "IMM32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "OLEAUT32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "SETUPAPI.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "UIAutomationCore.DLL",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "VERSION.dll",
+        "WINMM.dll",
+        "WTSAPI32.dll",
+        "api-ms-win-core-winrt-error-l1-1-1.dll",
+        "api-ms-win-core-winrt-l1-1-0.dll",
+        "api-ms-win-core-winrt-string-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-shcore-scaling-l1-1-1.dll",
+        "d2d1.dll",
+        "d3d11.dll",
+        "d3d9.dll",
+        "dwmapi.dll",
+        "ole32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/platforms/qminimal.dll",
+      "sha256": "768a9c6dbb1c86abbefa2ff9d7e98cdfb4fdc9292eb8d64195bb6d23939a5344",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/platforms/qoffscreen.dll",
+      "sha256": "e776251668440169ed18a2fe1b236762d514ef5244639cbb559b5a77ddd38954",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/platforms/qwindows.dll",
+      "sha256": "bf6dbc3009f386fa22f0ced560bea6bbf3e0e0b4442d2fb855db67cffce49dbf",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "COMDLG32.dll",
+        "GDI32.dll",
+        "IMM32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "OLEAUT32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "SETUPAPI.dll",
+        "SHELL32.dll",
+        "SHLWAPI.dll",
+        "UIAutomationCore.DLL",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "WINMM.dll",
+        "WTSAPI32.dll",
+        "api-ms-win-core-winrt-error-l1-1-1.dll",
+        "api-ms-win-core-winrt-l1-1-0.dll",
+        "api-ms-win-core-winrt-string-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-shcore-scaling-l1-1-1.dll",
+        "d3d9.dll",
+        "dwmapi.dll",
+        "ole32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/plugins/styles/qmodernwindowsstyle.dll",
+      "sha256": "a7a6424c23bf371bd28a404a196b210971726f6f2a87b63aac185a5e6e40da71",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "Qt6Widgets.dll",
+        "USER32.dll",
+        "UxTheme.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "dwmapi.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/pyside6.abi3.dll",
+      "sha256": "d0b5c701fb3a8ea839e72b602058f3960935156ebeca084893c54c99e54dd707",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "Qt6Core.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python3.dll",
+        "shiboken6.abi3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/Qt6Core.dll",
+      "sha256": "d6a3c37c5263c5d418fc0e80b722bc9fca7c0859e6f635f9624a2fde00bdc653",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "AUTHZ.dll",
+        "KERNEL32.dll",
+        "MPR.dll",
+        "MSVCP140.dll",
+        "MSVCP140_1.dll",
+        "NETAPI32.dll",
+        "OLEAUT32.dll",
+        "SHELL32.dll",
+        "USER32.dll",
+        "USERENV.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "VERSION.dll",
+        "WINMM.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-synch-l1-2-0.dll",
+        "api-ms-win-core-winrt-error-l1-1-1.dll",
+        "api-ms-win-core-winrt-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "icuuc.dll",
+        "ntdll.dll",
+        "ole32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/Qt6Gui.dll",
+      "sha256": "ae29b005f51b6850bf57fa06fced0dc8c7039fd6fafc3bfbcfe76e38adc7abf1",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "DWrite.dll",
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "MSVCP140_1.dll",
+        "MSVCP140_2.dll",
+        "Qt6Core.dll",
+        "SHELL32.dll",
+        "USER32.dll",
+        "UxTheme.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "d3d11.dll",
+        "d3d12.dll",
+        "dxgi.dll",
+        "ole32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/Qt6Network.dll",
+      "sha256": "dd3512d1c5ed062d30c98426cd0a850f13e0cf31437afb5b0b474132b9c52922",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "DNSAPI.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "MSVCP140_1.dll",
+        "Qt6Core.dll",
+        "Secur32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "WINHTTP.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/Qt6OpenGL.dll",
+      "sha256": "d51088f16db8c96dba7ef3c1474e611adb3ebdb211fea35b8e755d2a7407f7ad",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/Qt6Svg.dll",
+      "sha256": "1eac8f7415b311a88cb3cb4e25c3098d0e059c24c831fbbb13f43a80f0df06b7",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/Qt6Widgets.dll",
+      "sha256": "ff0df9e2e6827e035f0731a4cedfc6333f4602bca00775e56346f27032406b74",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "MSVCP140_1.dll",
+        "Qt6Core.dll",
+        "Qt6Gui.dll",
+        "USER32.dll",
+        "UxTheme.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "dwmapi.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/QtCore.pyd",
+      "sha256": "74f96322c5e9cea73aefd2ed5870e5275336b31f552fcd32f12fc81d23f1bc6f",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "Qt6Core.dll",
+        "pyside6.abi3.dll",
+        "python3.dll",
+        "shiboken6.abi3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/QtGui.pyd",
+      "sha256": "7bef20046045199c037b7cbfedaa1c5464730fa948b2c9ec8afbf718e63774d4",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "Qt6Gui.dll",
+        "pyside6.abi3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/QtWidgets.pyd",
+      "sha256": "f12f4ca641998e5706d5f7b0023147d573f0f2d2361e26dadf31bdbf05fbfd1d",
+      "propietario": "PySide6_Essentials",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "Qt6Widgets.dll",
+        "pyside6.abi3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/VCRUNTIME140.dll",
+      "sha256": "79fff492268d30dd8a9b0d36ad40f9fb1128fe9c94f3b1fb5059f31a38584055",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/PySide6/VCRUNTIME140_1.dll",
+      "sha256": "6355ae86da8aa1ae02abd22dec90ef1cf84157eb208312380674dfe056912a47",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/python3.dll",
+      "sha256": "6c45910e7c82617ca6360820de861699cc99f9efee434df290aa4c6e38f39886",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": []
+    },
+    {
+      "archivo": "_internal/python314.dll",
+      "sha256": "0f9857ffdfe010fe6b99328d58c2e3c7472ce75f336bf9c2ad9bd5bca3bce700",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "ADVAPI32.dll",
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VERSION.dll",
+        "WS2_32.dll",
+        "api-ms-win-core-path-l1-1-0.dll",
+        "api-ms-win-crt-conio-l1-1-0.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-process-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "bcrypt.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/realesrgan-ncnn-vulkan.exe",
+      "sha256": "07e49f7cbb4ede01ae4dd4c399d3a7e5846e3d2085c3128eff881e55cb7b1a0c",
+      "propietario": "Real-ESRGAN NCNN Vulkan",
+      "version": "20220424",
+      "procedencia": "distribucion oficial verificada; cierre de enlace estatico pendiente",
+      "imports": [
+        "KERNEL32.dll",
+        "OLEAUT32.dll",
+        "VCOMP140.DLL",
+        "ole32.dll",
+        "vulkan-1.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/select.pyd",
+      "sha256": "722328e7fad8048057fc966474ba73966d2ceebaa32e7344cce09640ab4dc9bd",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/shiboken6/MSVCP140.dll",
+      "sha256": "dc1a23807996fa7876a73df67568e1d447e11c100bdcd55bd93c16102b342264",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/shiboken6/Shiboken.pyd",
+      "sha256": "2f6f3a694f675b1dafdae26903191613c02866ab48e02591ae34ca1a3b1284f1",
+      "propietario": "shiboken6",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python3.dll",
+        "shiboken6.abi3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/shiboken6/shiboken6.abi3.dll",
+      "sha256": "de3c6b2ed5f75c9ac0de4a6844b653b3b9d09263ce68c2b5fc25a96c5c3e8469",
+      "propietario": "shiboken6",
+      "version": "6.11.2",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python3.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/shiboken6/VCOMP140.DLL",
+      "sha256": "d5ef4be381928612d118ada9aa8700bd2e23d46abe1124d7ec716897cf1b2012",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/shiboken6/VCRUNTIME140.dll",
+      "sha256": "79fff492268d30dd8a9b0d36ad40f9fb1128fe9c94f3b1fb5059f31a38584055",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/shiboken6/VCRUNTIME140_1.dll",
+      "sha256": "6355ae86da8aa1ae02abd22dec90ef1cf84157eb208312380674dfe056912a47",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/sqlite3.dll",
+      "sha256": "d3e60dd22e62c9fbdb64b31b1b8c48782e1d4958d04d0bf830cffd31ace3275f",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/_C.cp314-win_amd64.pyd",
+      "sha256": "db6950a7c4b4a616e06a8056dacf1abdba46875493d7137749ab830591addd3d",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "torch_python.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/bin/protoc.exe",
+      "sha256": "ac74cccebc3d20ff40e3399c71ae993438861ec5576442c3a432c55a37e0e013",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/c10.dll",
+      "sha256": "98d9131e8ecb4e210dfa2240fdefa988f4ca399f6996f54ed1809f203874df3e",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "dbghelp.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/libiomp5md.dll",
+      "sha256": "de6d18b2dec5811f7932950282a4c8218c5f287db04ff320dcbaa74733d6fcce",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "WINTRUST.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "imagehlp.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/shm.dll",
+      "sha256": "d65c81455ec03c2188d1609e7f9435ced1bb01ead28f48353adc1d7def65b0dd",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "c10.dll",
+        "torch_cpu.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/torch.dll",
+      "sha256": "1e3eb979adabbb2bc71f9fecbc5493c8b9e31e4e44425891f674e82a54c85616",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/torch_cpu.dll",
+      "sha256": "5a68d4a6e561fcc328eb16b2134aa6c69a141f9d8172e9ac2407d8f9ddf42c32",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "VCRUNTIME140_THREADS.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-locale-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-process-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "c10.dll",
+        "libiomp5md.dll",
+        "uv.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/torch_global_deps.dll",
+      "sha256": "cbae83fc7d676c31a20a7481d312335b7f8ab83be5062910909e5c1d381daaab",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/torch_python.dll",
+      "sha256": "2ad99eadaa86b2c21d21dbfb42481f00468af6e41f2c9f1928e78d606645bac2",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "python314.dll",
+        "shm.dll",
+        "torch_cpu.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torch/lib/uv.dll",
+      "sha256": "fa569e682fc5fb7a8eb94c6829af9f30a569748dbbc6bce39735d48bc960bcf8",
+      "propietario": "torch",
+      "version": "2.14.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "ADVAPI32.dll",
+        "IPHLPAPI.DLL",
+        "KERNEL32.dll",
+        "PSAPI.DLL",
+        "USER32.dll",
+        "USERENV.dll",
+        "VCRUNTIME140.dll",
+        "WS2_32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torchvision/_C_stable.pyd",
+      "sha256": "d7c4753e491b63809ddfa79e676a69b08fe7747a948c229cd27e897288fee7c9",
+      "propietario": "torchvision",
+      "version": "0.29.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "torch_cpu.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torchvision/image_stable.pyd",
+      "sha256": "8a43ca8243bef5b2207d1b8d17e01ce2d39a88d758dfc1a3dbd2eb81b87bf033",
+      "propietario": "torchvision",
+      "version": "0.29.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "jpeg8.dll",
+        "libpng16.dll",
+        "libwebp.dll",
+        "torch_cpu.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torchvision/jpeg8.dll",
+      "sha256": "e7c16e1e0330d747aec1cd161f6d54816f71e4172c14f41f76d5a2b2191c93a3",
+      "propietario": "torchvision",
+      "version": "0.29.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-environment-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torchvision/libpng16.dll",
+      "sha256": "5befe1f2a614da8049da94ef252a9300d1bc75a9b2468750cdbe817f9c60d237",
+      "propietario": "torchvision",
+      "version": "0.29.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-filesystem-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll",
+        "zlib.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torchvision/libsharpyuv.dll",
+      "sha256": "5b9781467bae1b30a5df0707ab745730c98ad96a1db2a825b8f135f3cd6cf946",
+      "propietario": "torchvision",
+      "version": "0.29.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torchvision/libwebp.dll",
+      "sha256": "e9ebf8ca707ad2e964f8cdd9892c9e536517856696547c4671f62a7cd4d394f6",
+      "propietario": "torchvision",
+      "version": "0.29.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-utility-l1-1-0.dll",
+        "libsharpyuv.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/torchvision/zlib.dll",
+      "sha256": "a2e123cc624634d08200b4e5ee6a2828d2df88fd9573b5b5fdd9da336f5738a6",
+      "propietario": "torchvision",
+      "version": "0.29.0",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/unicodedata.pyd",
+      "sha256": "280b09bd97b598d18c0ed9542dc18ed35fa57a16e84f8e65fd9c6e96516c28d6",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/vcamp140.dll",
+      "sha256": "a6e14fa654db66fc2ed2692634f7321f2eab0c7343230e1c48daded4d638e166",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "ADVAPI32.dll",
+        "CONCRT140.dll",
+        "D3DCOMPILER_47.dll",
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "VERSION.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "d3d11.dll",
+        "dxgi.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/vccorlib140.dll",
+      "sha256": "4a4730b1c8651824615496cd3567443a38ce0d5d6882c43169f0c5a99ec9aa83",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "MSVCP140.dll",
+        "OLEAUT32.dll",
+        "VCRUNTIME140.dll",
+        "VCRUNTIME140_1.dll",
+        "api-ms-win-core-winrt-error-l1-1-0.dll",
+        "api-ms-win-core-winrt-l1-1-0.dll",
+        "api-ms-win-core-winrt-string-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-math-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "ole32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/vcomp140.dll",
+      "sha256": "d5ef4be381928612d118ada9aa8700bd2e23d46abe1124d7ec716897cf1b2012",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/vcruntime140.dll",
+      "sha256": "79fff492268d30dd8a9b0d36ad40f9fb1128fe9c94f3b1fb5059f31a38584055",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "api-ms-win-crt-convert-l1-1-0.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-stdio-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/vcruntime140_1.dll",
+      "sha256": "6355ae86da8aa1ae02abd22dec90ef1cf84157eb208312380674dfe056912a47",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/VCRUNTIME140_THREADS.dll",
+      "sha256": "56c2245321016fb228ab344d453e043108bb666a0bb64464cb6f90e6be8faaf4",
+      "propietario": "Microsoft Visual C++",
+      "version": "14.52.37025.0",
+      "procedencia": "redistribuible oficial x64 verificado",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-time-l1-1-0.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/winsound.pyd",
+      "sha256": "6a27340660de89d5da59445a77ac6b08d471e373304ce7294c198238f09f2dc2",
+      "propietario": "CPython",
+      "version": "3.14.7",
+      "procedencia": "distribucion oficial Python",
+      "imports": [
+        "KERNEL32.dll",
+        "USER32.dll",
+        "VCRUNTIME140.dll",
+        "WINMM.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "_internal/yaml/_yaml.cp314-win_amd64.pyd",
+      "sha256": "ef5cde08b05f7c8222a458fa49ca5ec891e54d4c721ffdbe1d6a609e26a26718",
+      "propietario": "PyYAML",
+      "version": "6.0.3",
+      "procedencia": "wheel instalado con RECORD",
+      "imports": [
+        "KERNEL32.dll",
+        "VCRUNTIME140.dll",
+        "api-ms-win-crt-heap-l1-1-0.dll",
+        "api-ms-win-crt-runtime-l1-1-0.dll",
+        "api-ms-win-crt-string-l1-1-0.dll",
+        "python314.dll"
+      ]
+    },
+    {
+      "archivo": "SmartCrop.exe",
+      "sha256": "2a160a4d5c3260ea5043da60c7c1ad9ab177367032a39a5b85631c012746f692",
+      "propietario": "SmartCrop / PyInstaller",
+      "version": "2.0.2 / 6.22.3",
+      "procedencia": "fuentes del proyecto y bootloader PyInstaller",
+      "imports": [
+        "ADVAPI32.dll",
+        "COMCTL32.dll",
+        "GDI32.dll",
+        "KERNEL32.dll",
+        "USER32.dll"
+      ]
+    }
+  ],
+  "errores": [],
+  "alcance": "Procedencia y avisos inventariados. No prueba por si sola todos los terminos de redistribucion ni las dependencias estaticas.",
+  "bloqueos_licencia": [
+    "Intel OpenMP: designacion y condiciones de redistribucion",
+    "Real-ESRGAN: pesos NCNN y correspondencia completa del enlace estatico"
+  ]
+}

@@ -1,3 +1,15 @@
+# Estado actual de licencias
+
+La revisión de empaquetado **2.0.2** sucede a los resultados 2.0.1 registrados
+más abajo. Consultar `LICENCIAS_REVISION_2.md`, `FUENTES_TERCEROS.md` y
+`RUNTIME_MICROSOFT.md`. El estado de envío continúa bloqueado por las
+condiciones pendientes de Intel OpenMP y Real-ESRGAN. Los hashes y pruebas
+históricos no se extrapolan a esta revisión. La candidata tiene auditoría
+de 132 binarios y comparación de 14.201 archivos sin discrepancias. Se detectó
+además una colisión de nombres de exportación, documentada en la revisión.
+
+## Registro previo
+
 # SmartCrop AI v2 · Validación previa a certificación
 
 Revisión del 11 de diciembre de 2026. El estado de publicación se conserva en borrador mientras se completan las comprobaciones indicadas aquí.

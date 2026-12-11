@@ -17,6 +17,10 @@ datas += [
     ('QT_MSIX_REPLACEMENT.md', 'licenses'),
     ('LICENCIAS_V2_INVENTARIO.json', 'licenses'),
     ('VALIDACION_V2.md', 'licenses'),
+    ('FUENTES_TERCEROS.md', 'licenses'),
+    ('RUNTIME_MICROSOFT.md', 'licenses'),
+    ('RUNTIME_MICROSOFT_INVENTARIO.json', 'licenses'),
+    ('LICENCIAS_REVISION_2.md', 'licenses'),
     ('LEGAL_TERCEROS', 'licenses/LEGAL_TERCEROS'),
 ]
 
@@ -26,13 +30,6 @@ tmp_ret = collect_all('torch')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
 tmp_ret = collect_all('torchvision')
 datas += tmp_ret[0]; binaries += tmp_ret[1]; hiddenimports += tmp_ret[2]
-
-# Incluir soporte HEIF/HEIC en la compilacion
-tmp_ret = collect_all('pi_heif')
-datas += tmp_ret[0]
-binaries += tmp_ret[1]
-hiddenimports += tmp_ret[2]
-
 
 a = Analysis(
     ['main.py'],
@@ -44,6 +41,12 @@ a = Analysis(
     hooksconfig={},
     runtime_hooks=[],
     excludes=[
+    'pi_heif',
+    '_pi_heif',
+    'tkinter',
+    '_tkinter',
+    'PIL.ImageTk',
+    'PIL._imagingtk',
     'PySide6.QtVirtualKeyboard',
     'PySide6.QtPdf',
     'PySide6.QtPdfWidgets',
@@ -99,6 +102,12 @@ a.datas = [
     if item[0].replace("\\", "/").split("/")[-1]
     not in qt_excluir
 ]
+
+# Fijar la procedencia del runtime y retirar componentes opcionales sin uso.
+import sys
+sys.path.insert(0, SPECPATH)
+from smartcrop_empaquetado import preparar_binarios
+preparar_binarios(a)
 
 coll = COLLECT(
     exe,

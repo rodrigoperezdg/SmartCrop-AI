@@ -1,3 +1,29 @@
+# Fuentes de Qt y Qt for Python 6.11.2
+
+Actualización del 11/12/2026. Las cuatro fuentes correspondientes se ofrecen
+en `QT_SOURCES/` del repositorio público. Incluyen Qt Base, Qt SVG, **Qt Image
+Formats** y PySide/Shiboken. `FUENTES_TERCEROS.md` y `LICENCIAS_REVISION_2.md`
+identifican los componentes y avisos adicionales.
+
+Qt Image Formats contiene los plugins qicns, qtga, qtiff, qwbmp y qwebp. Su
+archivo oficial tiene SHA-256
+`cecd8900f34b6550076309bc94f62f828008b633a4239e0a08c86788f41001f8`,
+verificado contra el archivo `.sha256` de Qt. La lista histórica que sigue
+atribuía esos plugins a Qt Base y queda corregida por esta actualización.
+También forma parte de Qt for Python `pyside6.abi3.dll`.
+
+Los avisos de los cuatro módulos fuente y los textos de sus licencias están
+incluidos en `LEGAL_TERCEROS/Qt_6.11.2_fuentes`. El diálogo Acerca de muestra el
+uso de Qt/PySide/Shiboken bajo LGPL v3 y permite consultar los textos y el
+procedimiento de sustitución.
+
+La sustitución en MSIX fue comprobada en 2.0.1.0 con una DLL genuinamente
+modificada. Ver `QT_MSIX_REPLACEMENT.md`. No es una afirmación de
+reproducibilidad binaria de las ruedas Qt ni una validación de un paquete
+posterior de Microsoft Store.
+
+## Registro histórico
+
 # SmartCrop AI 1.0.0 / Store 1.0.1.0 — Fuentes de Qt / Qt for Python
 
 **Actualización v2 del 11/12/2026.** Se comprobó la instalación y ejecución de un MSIX 2.0.1.0 con Qt genuinamente modificado, mediante reconstrucción del paquete, firma propia y confianza local de equipo. `QT_MSIX_REPLACEMENT.md` contiene el procedimiento y `VALIDACION_V2.md` registra el alcance. Las secciones históricas siguientes conservan los resultados de las versiones anteriores.

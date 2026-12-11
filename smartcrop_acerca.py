@@ -31,6 +31,10 @@ def mostrar_licencias(padre, recursos):
     for titulo, nombre in (
         ("SmartCrop AI · AGPL-3.0", "LICENSE"),
         ("Avisos de terceros", "THIRD_PARTY_NOTICES.md"),
+        ("GNU LGPL v3", "LICENSE-LGPL-3.0.txt"),
+        ("GNU GPL v3", "LICENSE-GPL-3.0.txt"),
+        ("Fuentes de terceros", "FUENTES_TERCEROS.md"),
+        ("Sustitución de Qt en MSIX", "QT_MSIX_REPLACEMENT.md"),
     ):
         texto = QTextBrowser()
         try:
@@ -89,8 +93,10 @@ def mostrar_acerca_de(padre, logo, ruta_ilustracion, carpeta_licencias):
 
     informacion = QLabel(
         "<h2>SmartCrop AI</h2>"
-        "<p>Versión 2.0.1<br>Desarrollo: Rodrigo Pérez (Eskimal)</p>"
+        "<p>Versión 2.0.2<br>Desarrollo: Rodrigo Pérez (Eskimal)</p>"
         "<p>Licencia del código: GNU AGPL-3.0</p>"
+        "<p>Incluye Qt, PySide6 y Shiboken6 bajo GNU LGPL v3.<br>"
+        '<a href="https://github.com/rodrigoperezdg/SmartCrop-AI/blob/v2/QT_SOURCE_CODE.md">Fuentes de Qt y sustitución de bibliotecas</a></p>'
         '<p><a href="https://github.com/rodrigoperezdg/SmartCrop-AI">Ver repositorio en GitHub</a></p>'
     )
     informacion.setAlignment(Qt.AlignCenter)

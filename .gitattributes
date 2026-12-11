@@ -11,3 +11,8 @@
 
 # Conservar los bytes usados por el inventario SHA-256 de licencias.
 LEGAL_TERCEROS/paquetes_v2/** -text
+
+# Preservar todos los avisos originales recopilados.
+LEGAL_TERCEROS/** -text
+QT_SOURCES/** -text
+FUENTES_TERCEROS/** -text

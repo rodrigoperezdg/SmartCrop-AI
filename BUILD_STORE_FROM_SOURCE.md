@@ -1,3 +1,32 @@
+# Reconstrucción de la candidata 2.0.2
+
+Requiere Python 3.14.7 x64, los recursos del proyecto y 7-Zip. La redistribución
+del runtime exige una licencia válida de Visual Studio; ver
+`RUNTIME_MICROSOFT.md`. Los archivos de fuentes adicionales están en
+`FUENTES_TERCEROS/` y `QT_SOURCES/`.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements_v2_lock.txt
+.\.venv\Scripts\python.exe preparar_runtime_microsoft.py
+.\.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --distpath dist_v2_store --workpath build_v2_store SmartCrop_Store.spec
+.\.venv\Scripts\python.exe auditar_binarios_v2.py
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build_store_msix.ps1 -AppDir .\dist_v2_store\SmartCrop -TemplateDir .\MSIX_Template -AssetsDir .\Assets -OutputDir C:\SmartCrop_Test\MSIX_v2_Revision2 -OutputName SmartCropAI_2.0.2.0_Candidata.msix
+```
+
+No ejecutar `preparar_vcomp140.ps1` después de este flujo. Los nuevos SPEC fijan
+todas las DLL del runtime 14.52, incluso las copias en subcarpetas. El inventario
+histórico del entorno puede conservar herramientas no utilizadas por la app,
+como pi-heif; los SPEC excluyen su empaquetado explícitamente.
+
+La auditoría comprueba la procedencia de cada DLL/PYD/EXE y rechaza archivos
+retirados o copias tomadas de Codex. No certifica por sí sola las condiciones
+legales de las dependencias. **El envío sigue bloqueado** por los puntos
+concretos de `LICENCIAS_REVISION_2.md`. No se debe publicar la candidata como
+paquete listo hasta resolverlos.
+
+## Instrucciones y resultados históricos
+
 # SmartCrop AI — Compilación desde el código fuente (Windows / Microsoft Store)
 
 **Estado:** empaquetado MSIX sin firma validado con la nueva plantilla pública; reconstrucción independiente con entorno virtual nuevo y pruebas funcionales completadas el 6 de noviembre de 2026. **Pendientes:** validación en otra máquina limpia, instalación/ejecución del MSIX reconstruido y revisión de licencias. No se garantiza que el resultado sea idéntico, byte por byte, al MSIX certificado `1.0.1.0`. Este documento **no acredita cumplimiento de LGPL, AGPL ni de otras licencias**.
