@@ -120,3 +120,19 @@ ese lanzador sin ejecutar la actualización. Se comprobó después que la app
 seguía en 1.0.1.0 con firma Store y sin certificados temporales de prueba en el
 almacén personal del usuario. No se atribuye a 2.0.2 una prueba instalada
 aprobada a partir de los resultados históricos de 2.0.1.
+
+## Corrección de nombres del 12/12/2026
+
+Se corrigieron ambas entradas, `main.py` y `main_store.py`, mediante el módulo
+compartido `smartcrop_exportacion.py`. Los nombres existentes se conservan;
+una colisión genera `_2`, `_3`, etc., antes de la extensión. La reserva se hace
+con creación exclusiva del archivo, para evitar sobrescrituras incluso entre
+exportaciones simultáneas. Se conservan prefijos, sufijos y la marca de IA.
+Un fallo de escritura retira únicamente el archivo parcial recién creado.
+
+`tests/test_exportacion_nombres.py` verificó la función de exportación real de
+ambas entradas con JPEG, PNG, WebP y AVIF como entradas, JPG/PNG como salidas,
+reexportaciones, archivos preexistentes, numeración con huecos, ocho escrituras
+simultáneas y retirada del parcial ante un error simulado. Las cuatro pruebas
+pasaron. Las pruebas históricas anteriores corresponden a la candidata previa;
+la reconstrucción y la nueva prueba instalada se registrarán por separado.

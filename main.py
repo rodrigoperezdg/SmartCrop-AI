@@ -34,6 +34,7 @@ from PIL import Image
 import cv2
 from ultralytics import YOLO
 from smartcrop_acerca import mostrar_acerca_de
+from smartcrop_exportacion import guardar_sin_sobrescribir
 
 from PySide6.QtWidgets import (
     QMenu,
@@ -2039,42 +2040,9 @@ def procesar_exportacion(
     )
 
 
-    salida = os.path.join(
-        carpeta_destino,
-        nombre_final +
-        "." +
-        extension_salida
+    return guardar_sin_sobrescribir(
+        resultado, carpeta_destino, nombre_final, extension_salida
     )
-
-
-    # --------------------------------------------------------
-    # GUARDAR JPG
-    # --------------------------------------------------------
-
-    if extension_salida == "jpg":
-
-        resultado.save(
-            salida,
-            "JPEG",
-            quality=95,
-            subsampling=0
-        )
-
-
-    # --------------------------------------------------------
-    # GUARDAR PNG
-    # --------------------------------------------------------
-
-    else:
-
-        resultado.save(
-            salida,
-            "PNG",
-            compress_level=6
-        )
-
-
-    return salida
 
 
 # ============================================================
