@@ -1,9 +1,12 @@
-# Consulta preparada sobre Intel OpenMP
+# Consulta sobre Intel OpenMP — publicada
 
-Estado sin enviar. Destino propuesto, discusión de procedencia de los binarios
-Windows de PyTorch https://github.com/pytorch/pytorch/issues/201968
+Publicada el 12/12/2026 con autorización expresa del desarrollador.
 
-## Texto propuesto
+https://github.com/pytorch/pytorch/issues/201968#issuecomment-7644063083
+
+Discusión de procedencia de los binarios Windows de PyTorch.
+
+## Texto publicado
 
 We are auditing a free, open-source AGPL-3.0-only Windows desktop application
 using the PyPI torch 2.14.0 wheel. Its `torch/lib/libiomp5md.dll` has SHA-256

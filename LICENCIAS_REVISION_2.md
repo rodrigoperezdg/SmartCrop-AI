@@ -64,8 +64,10 @@ Fuente primaria del paquete y sus metadatos
 https://pypi.org/project/intel-openmp/2026.1.2/
 
 No se solicitó ni registró una aceptación expresa del usuario del contrato
-Intel, ni se envió una consulta externa durante esta revisión.
-`CONSULTA_INTEL_OPENMP_BORRADOR.md` contiene una consulta concreta sin enviar.
+Intel. El 12/12/2026 el desarrollador autorizó publicar la consulta preparada,
+que quedó enviada en https://github.com/pytorch/pytorch/issues/201968#issuecomment-7644063083.
+`CONSULTA_INTEL_OPENMP_BORRADOR.md` conserva el texto publicado. La consulta
+no constituye por sí misma una autorización de redistribución.
 
 ## Otros pendientes separados
 
