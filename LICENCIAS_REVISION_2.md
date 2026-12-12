@@ -136,3 +136,37 @@ reexportaciones, archivos preexistentes, numeración con huecos, ocho escrituras
 simultáneas y retirada del parcial ante un error simulado. Las cuatro pruebas
 pasaron. Las pruebas históricas anteriores corresponden a la candidata previa;
 la reconstrucción y la nueva prueba instalada se registrarán por separado.
+
+## Resultado cerrado de la actualización con corrección de nombres
+
+La prueba del 12/12/2026 **sí se completó**, a diferencia del intento histórico
+anterior. Se actualizó la instalación oficial 1.0.1.0 a una copia temporalmente
+firmada de la nueva 2.0.2.0. El marcador de LocalState conservó su contenido;
+la ventana abrió y respondió; el ejecutable instalado coincidió con el auditado.
+
+Desde esa instalación se importaron JPEG, PNG, WebP y AVIF con el mismo nombre
+base y se exportaron dos veces. Se conservaron ocho salidas nuevas 1920×880,
+con numeración `_2` a `_9`, más el archivo previamente existente. Los hashes de
+los cinco archivos presentes después de la primera tanda quedaron intactos
+tras la segunda. Queda corregida la incidencia de colisiones descrita arriba.
+
+Se restauró la versión oficial 1.0.1.0 con firma Store y la copia de datos;
+se verificaron por hash los cuatro archivos originales respaldados. Se retiró
+el marcador y se eliminaron la confianza y la clave del certificado temporal.
+Una comprobación independiente final encontró cero certificados temporales en
+los almacenes personal y TrustedPeople de usuario y equipo.
+
+Artefacto probado `SmartCropAI_2.0.2.0_Store.msix`, 371.179.146 bytes, SHA-256
+`1d9a1e97a015e48e4c3968a8bd5a97fdae82d23bf4720451774e0a6aa8e47bf5`.
+Su ejecutable tiene SHA-256
+`b29215e89a78a7dcb7ab6442389e7bed67461bbb3d1ea8eb88d8b5ce0bcf00e3`.
+Los 14.201 archivos de payload coincidieron con la distribución compilada, y
+la auditoría de 132 binarios terminó sin errores de procedencia. El código
+compilado de main_store y del nuevo módulo de exportación coincidió con el
+código publicado en el commit `b8aea41540f432bfaf77b4d5c0e54302063865fa`.
+
+`PRUEBAS_ACTUALIZACION_2_0_2.json` conserva los resultados y sus límites;
+`BINARIOS_V2_NOMBRES_INVENTARIO.json` identifica los binarios de este paquete.
+La prueba empleó una firma temporal autorizada. No sustituye una futura prueba
+del paquete firmado y entregado por Microsoft Store, ni cierra las consultas
+externas pendientes de Intel OpenMP y Real-ESRGAN. No se envió a certificación.

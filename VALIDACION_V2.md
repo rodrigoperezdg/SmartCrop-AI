@@ -1,3 +1,19 @@
+# Actualización de pruebas del 12/12/2026
+
+La corrección de colisiones de nombres y la reconstrucción de la 2.0.2 se
+registran en `PRUEBAS_ACTUALIZACION_2_0_2.json`. Se conservaron ocho salidas de
+dos exportaciones del lote JPEG/PNG/WebP/AVIF y un archivo previo, verificados
+por SHA-256 desde la app instalada. El código publicado de ambas entradas usa
+creación exclusiva del archivo y numeración `_2`, `_3`, etc.
+
+Las secciones anteriores a esta fecha conservan resultados históricos del
+paquete previo, que no incorporaba esta corrección. El nuevo MSIX tiene SHA-256
+`1d9a1e97a015e48e4c3968a8bd5a97fdae82d23bf4720451774e0a6aa8e47bf5`.
+La certificación sigue separada de estas pruebas locales y de los pendientes
+externos de licencias.
+
+## Registro previo
+
 # Estado actual de licencias
 
 La revisión de empaquetado **2.0.2** sucede a los resultados 2.0.1 registrados

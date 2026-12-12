@@ -1,0 +1,173 @@
+{
+  "version": "2.0.2.0",
+  "source_commit": "b8aea41540f432bfaf77b4d5c0e54302063865fa",
+  "source_code": {
+    "main_store.py": {
+      "git_source_sha256": "e47251d1ef4f251714c6ad85e5ef2c9e47329117a10f2010f33d9dee647b1c1b",
+      "compiled_code_matches_git": true
+    },
+    "smartcrop_exportacion.py": {
+      "git_source_sha256": "2056dd8a9b78b50dff9ef741bb97dc04251f5054e17ed12a82fa8b56247eb015",
+      "compiled_code_matches_git": true
+    }
+  },
+  "msix_sha256": "1d9a1e97a015e48e4c3968a8bd5a97fdae82d23bf4720451774e0a6aa8e47bf5",
+  "exe_sha256": "b29215e89a78a7dcb7ab6442389e7bed67461bbb3d1ea8eb88d8b5ce0bcf00e3",
+  "msix_bytes": 371179146,
+  "payload_files_compared": 14201,
+  "payload_differences": [],
+  "native_audit": {
+    "files": 132,
+    "errors": []
+  },
+  "unit_tests": {
+    "passed": 4,
+    "covers": [
+      "both entrypoints",
+      "four input formats",
+      "JPEG and PNG outputs",
+      "AI suffix using a stub",
+      "existing files",
+      "reexports",
+      "concurrent exports",
+      "failed save cleanup"
+    ]
+  },
+  "upgrade_test": {
+    "upgradeInstalled": true,
+    "dataPreserved": true,
+    "windowOpened": true,
+    "runtimeHashVerified": true,
+    "trustRemoved": true,
+    "keyRemoved": true,
+    "storeRestored": true,
+    "restoredDataVerified": true,
+    "error": null,
+    "sourcePackageSHA256": "1d9a1e97a015e48e4c3968a8bd5a97fdae82d23bf4720451774e0a6aa8e47bf5",
+    "baseline": "1.0.1.0",
+    "installedVersion": "2.0.2.0",
+    "interactive": {
+      "passed": true,
+      "imported_images": 4,
+      "input_formats": [
+        "JPEG",
+        "PNG",
+        "WebP",
+        "AVIF"
+      ],
+      "first_export": 4,
+      "second_export": 4,
+      "total_files_including_previous": 9,
+      "all_previous_outputs_preserved": true,
+      "installed_exe_matches_audited": true
+    },
+    "baselineDataFilesVerified": 4,
+    "finished": "2026-12-12T01:25:15.8324683-03:00"
+  },
+  "post_test_state": {
+    "version": "1.0.1.0",
+    "signature": "Store",
+    "temporaryCertificates": 0,
+    "markerRemoved": true
+  },
+  "exported_files": {
+    "first_export_new_files": 4,
+    "second_export_new_files": 4,
+    "total_files_including_previous": 9,
+    "all_first_files_preserved": true,
+    "files": [
+      {
+        "file": "entrada_smartcrop.jpg",
+        "sha256": "5465c5e60fe958fe9d29f744bb5e84becdac715f6240edc968a6e9d5661ae15f",
+        "size": [
+          72,
+          48
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_2.jpg",
+        "sha256": "b6acad9ae0f6ccbcc3b288acd082f652e4b7f86182714468038e2f51e63296ba",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_3.jpg",
+        "sha256": "b9cd6b03baccdf52d817db7f5d0dade3fc86e2d26bb7573eddc4e05d7b7da00d",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_4.jpg",
+        "sha256": "e5e521ea5ed2b2e4959c007f37b584c3f1940750d5a81586e744241dde6034eb",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_5.jpg",
+        "sha256": "babc8e8971094e4356798547fd7b2312f2e438805c9c16776948036ed9d3f69f",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_6.jpg",
+        "sha256": "b6acad9ae0f6ccbcc3b288acd082f652e4b7f86182714468038e2f51e63296ba",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_7.jpg",
+        "sha256": "b9cd6b03baccdf52d817db7f5d0dade3fc86e2d26bb7573eddc4e05d7b7da00d",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_8.jpg",
+        "sha256": "e5e521ea5ed2b2e4959c007f37b584c3f1940750d5a81586e744241dde6034eb",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      },
+      {
+        "file": "entrada_smartcrop_9.jpg",
+        "sha256": "babc8e8971094e4356798547fd7b2312f2e438805c9c16776948036ed9d3f69f",
+        "size": [
+          1920,
+          880
+        ],
+        "format": "JPEG"
+      }
+    ]
+  },
+  "installed_binary": {
+    "installedVersion": "2.0.2.0",
+    "installedExeSHA256": "B29215E89A78A7DCB7AB6442389E7BED67461BBB3D1EA8EB88D8B5CE0BCF00E3",
+    "matchesAuditedExe": true
+  },
+  "scope": "Actualización local con copia del MSIX firmada temporalmente. No es una actualización entregada con la firma de Microsoft Store.",
+  "certification_ready": false,
+  "remaining_license_questions": [
+    "Intel OpenMP",
+    "Pesos NCNN de Real-ESRGAN"
+  ]
+}
